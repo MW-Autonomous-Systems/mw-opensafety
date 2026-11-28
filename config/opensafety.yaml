@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 MW Autonomous Systems (MW-AS)
+#
+# opensafety.yaml: THE one parameter file of the openSAFETY safety-node stack.
+# Every key is documented (meaning, unit, type, range, default, example) in its pydantic
+# schema, config/schema.py; an unknown key is an error. `make gen` validates this file and
+# checks that gen/os_params_gen.h matches it; `make gen-write` rewrites the header.
+# The values below are the schema defaults (the unit is part of each key name).
+link_down_s: 1.0              # s, 0.3..5: no valid cyclic frame this long = link down (SCT)
+build:
+  sn_instances: 1             # count, 1..7: SN instances (safety links) in the build
+  scm: false                  # bool: compile the minimal SCM
+example:                      # worked example application, examples/two_frame_link
+  command_period_ms: 100      # ms, 50..100
+  return_loss_ms: 1000        # ms, 300..5000
+  echo_window: 16             # frames, 2..64
+snmt:
+  guard_time_ms: 200
+  life_time_factor: 6
+  reset_guard_refresh_ms: 500
+  reset_guard_max_retries: 255
+  response_timeout_ms: 250
+  request_retries: 2
+  guard_miss_max: 2
+  busy_retry_ms: 100
+  busy_max: 20
+spdo:
+  refresh_ms: 100
+  peak_latency_ms: 160
+  slot_ms: 0.5
+  min_delay_ct: 1
+  best_case_ct: 0
+  m_treq: 2
+  n_tres: 3
+  td_ct: 0
+  ts_ct: 1000
+  seq_window: 16
+  confirm_frames: 2
+  ct_age_max_ct: 16384
+  xtal_ppm: 50
+frame:
+  payload_max_bytes: 16
+  tx_selfcheck: true
+interop:
+  udid_before_crc: false
+  crc16_big_endian: false
+sod:
+  recheck_period_ms: 1000
+  recheck_bytes_per_pass: 64
+  vendor_id: 0
+ssdo:
+  enabled: true
+  max_per_frame: 1
+port:
+  rti_clk_hz: 80000000
+  local_port: 9000
+  rx_buf_kb: 4
+  tx_buf_kb: 2
+  tx_stale_ms: 100
+  jobs_per_pass: 1
+  flash_timeout_ms: 1000
+  flash_base_addr: 4028628992
+  flash_sector_bytes: 4096
+  flash_prog_unit_bytes: 4
+  flash_bank: 7
+  hclk_mhz: 80
+  safety_socket: 1
+stack_budget_bytes: 2048

@@ -1,0 +1,322 @@
+# Every frame of scenario timestamp-refused in order of sending (1.4 stack, wire order).
+# timestamp-refused t=0us from instance 0: snmt.Assign_SADR: sf1 ADR=2 ID=0x2A LE=6 CT=0x00 DB=020000000002 CRC1=D1 | sf2 ADRxSDN=3 ID=0x2A CT_hi=0x00 TADR=1 TR=0 DB=020000000002 CRC2=FC | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02A80600020000000002D103A8000100020000000002FC
+# timestamp-refused t=500us from instance 0: snmt.Assign_SADR: sf1 ADR=3 ID=0x2A LE=6 CT=0x00 DB=020000000003 CRC1=F5 | sf2 ADRxSDN=2 ID=0x2A CT_hi=0x00 TADR=1 TR=0 DB=020000000003 CRC2=F5 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03A80600020000000003F502A8000100020000000003F5
+# timestamp-refused t=1000us from instance 2: snmt.SADR_assigned: sf1 ADR=1 ID=0x2B LE=6 CT=0x00 DB=020000000002 CRC1=68 | sf2 ADRxSDN=0 ID=0x2B CT_hi=0x00 TADR=2 TR=0 DB=020000000002 CRC2=16 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01AC06000200000000026800AC00020002000000000216
+# timestamp-refused t=1500us from instance 1: snmt.SADR_assigned: sf1 ADR=1 ID=0x2B LE=6 CT=0x00 DB=020000000003 CRC1=47 | sf2 ADRxSDN=0 ID=0x2B CT_hi=0x00 TADR=3 TR=0 DB=020000000003 CRC2=5D | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01AC06000200000000034700AC0003000200000000035D
+# timestamp-refused t=2000us from instance 0: snmt.assign_UDID_SCM: sf1 ADR=2 ID=0x2C LE=7 CT=0x00 DB=0E020000000001 CRC1=F3 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0E020000000001 CRC2=A4 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B007000E020000000001F303B00001000E020000000001A4
+# timestamp-refused t=2500us from instance 0: snmt.assign_UDID_SCM: sf1 ADR=3 ID=0x2C LE=7 CT=0x00 DB=0E020000000001 CRC1=D5 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0E020000000001 CRC2=35 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B007000E020000000001D502B00001000E02000000000135
+# timestamp-refused t=3000us from instance 2: snmt.assigned_UDID_SCM: sf1 ADR=1 ID=0x2D LE=7 CT=0x00 DB=0F020000000001 CRC1=41 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=0F020000000001 CRC2=2F | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B407000F0200000000014100B40002000F0200000000012F
+# timestamp-refused t=3500us from instance 1: snmt.assigned_UDID_SCM: sf1 ADR=1 ID=0x2D LE=7 CT=0x00 DB=0F020000000001 CRC1=41 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=0F020000000001 CRC2=06 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B407000F0200000000014100B40003000F02000000000106
+# timestamp-refused t=4000us from instance 0: ssdo.req.20.1018.01: sf1 ADR=2 ID=0x38 LE=4 CT=0x01 DB=20181001 CRC1=DC | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181001 CRC2=67 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040120181001DC01E00001002118100167
+# timestamp-refused t=4500us from instance 0: ssdo.req.20.1018.01: sf1 ADR=3 ID=0x38 LE=4 CT=0x01 DB=20181001 CRC1=B8 | sf2(UDID removed) ADRxSDN=2 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181001 CRC2=4E | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+03E0040120181001B800E0000100211810014E
+# timestamp-refused t=5000us from instance 2: ssdo.resp.20.1018.01: sf1 ADR=1 ID=0x39 LE=8 CT=0x01 DB=2018100101000000 CRC1=34 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100101000000 CRC2=75 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080120181001010000003402E4000200211810010100000075
+# timestamp-refused t=5500us from instance 1: ssdo.resp.20.1018.01: sf1 ADR=1 ID=0x39 LE=8 CT=0x01 DB=2018100101000000 CRC1=34 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=3 TR=0 DB=2018100101000000 CRC2=7E | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080120181001010000003402E400030021181001010000007E
+# timestamp-refused t=6000us from instance 0: ssdo.req.20.1018.02: sf1 ADR=2 ID=0x38 LE=4 CT=0x02 DB=20181002 CRC1=75 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181002 CRC2=16 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E00402201810027501E00001002118100216
+# timestamp-refused t=6500us from instance 0: ssdo.req.20.1018.02: sf1 ADR=3 ID=0x38 LE=4 CT=0x02 DB=20181002 CRC1=11 | sf2(UDID removed) ADRxSDN=2 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181002 CRC2=3F | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+03E00402201810021100E0000100211810023F
+# timestamp-refused t=7000us from instance 2: ssdo.resp.20.1018.02: sf1 ADR=1 ID=0x39 LE=8 CT=0x02 DB=2018100201000000 CRC1=97 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100201000000 CRC2=AD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080220181002010000009702E40002002118100201000000AD
+# timestamp-refused t=7500us from instance 1: ssdo.resp.20.1018.02: sf1 ADR=1 ID=0x39 LE=8 CT=0x02 DB=2018100201000000 CRC1=97 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=3 TR=0 DB=2018100201000000 CRC2=A6 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080220181002010000009702E40003002118100201000000A6
+# timestamp-refused t=8000us from instance 0: ssdo.req.20.1018.03: sf1 ADR=2 ID=0x38 LE=4 CT=0x03 DB=20181003 CRC1=F7 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181003 CRC2=39 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040320181003F701E00001002118100339
+# timestamp-refused t=8500us from instance 0: ssdo.req.20.1018.03: sf1 ADR=3 ID=0x38 LE=4 CT=0x03 DB=20181003 CRC1=93 | sf2(UDID removed) ADRxSDN=2 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181003 CRC2=10 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+03E00403201810039300E00001002118100310
+# timestamp-refused t=9000us from instance 2: ssdo.resp.20.1018.03: sf1 ADR=1 ID=0x39 LE=8 CT=0x03 DB=2018100301000000 CRC1=13 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100301000000 CRC2=00 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080320181003010000001302E4000200211810030100000000
+# timestamp-refused t=9500us from instance 1: ssdo.resp.20.1018.03: sf1 ADR=1 ID=0x39 LE=8 CT=0x03 DB=2018100301000000 CRC1=13 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=3 TR=0 DB=2018100301000000 CRC2=0B | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080320181003010000001302E400030021181003010000000B
+# timestamp-refused t=10000us from instance 0: ssdo.req.20.1018.06: sf1 ADR=2 ID=0x38 LE=4 CT=0x04 DB=20181006 CRC1=56 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181006 CRC2=AA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E00404201810065601E000010021181006AA
+# timestamp-refused t=10500us from instance 0: ssdo.req.20.1018.06: sf1 ADR=3 ID=0x38 LE=4 CT=0x04 DB=20181006 CRC1=32 | sf2(UDID removed) ADRxSDN=2 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181006 CRC2=83 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+03E00404201810063200E00001002118100683
+# timestamp-refused t=11000us from instance 2: ssdo.resp.20.1018.06: sf1 ADR=1 ID=0x39 LE=12 CT=0x04 DB=201810060100000000000000 CRC1=2D33 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=201810060100000000000000 CRC2=B859 | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+01E40C042018100601000000000000002D3302E4000200211810060100000000000000B859
+# timestamp-refused t=11500us from instance 1: ssdo.resp.20.1018.06: sf1 ADR=1 ID=0x39 LE=12 CT=0x04 DB=201810060100000000000000 CRC1=2D33 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=3 TR=0 DB=201810060100000000000000 CRC2=C35A | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+01E40C042018100601000000000000002D3302E4000300211810060100000000000000C35A
+# timestamp-refused t=13000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=13500us from instance 0: snmt.SN_set_to_OP: sf1 ADR=3 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=A4 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=CD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B005000201000000A402B00001000201000000CD
+# timestamp-refused t=14000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=14500us from instance 1: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=09 CRC2=EE | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400030009EE
+# timestamp-refused t=17000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=17500us from instance 0: snmt.SN_set_to_OP: sf1 ADR=3 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=A4 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=CD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B005000201000000A402B00001000201000000CD
+# timestamp-refused t=18000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=18500us from instance 1: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=09 CRC2=EE | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400030009EE
+# timestamp-refused t=21000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=21500us from instance 0: snmt.SN_set_to_OP: sf1 ADR=3 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=A4 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=CD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B005000201000000A402B00001000201000000CD
+# timestamp-refused t=22000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=22500us from instance 1: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=09 CRC2=EE | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400030009EE
+# timestamp-refused t=25000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=25500us from instance 0: snmt.SN_set_to_OP: sf1 ADR=3 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=A4 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=CD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B005000201000000A402B00001000201000000CD
+# timestamp-refused t=26000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=26500us from instance 1: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=09 CRC2=EE | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400030009EE
+# timestamp-refused t=29000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=29500us from instance 0: snmt.SN_set_to_OP: sf1 ADR=3 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=A4 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=CD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B005000201000000A402B00001000201000000CD
+# timestamp-refused t=30000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=30500us from instance 1: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=09 CRC2=EE | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400030009EE
+# timestamp-refused t=32000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=33000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x05 DB=20181007 CRC1=D4 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040520181007D401E00001002118100785
+# timestamp-refused t=33500us from instance 0: snmt.SN_set_to_OP: sf1 ADR=3 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=A4 | sf2 ADRxSDN=2 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=CD | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+03B005000201000000A402B00001000201000000CD
+# timestamp-refused t=34000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x05 DB=2018100701000000 CRC1=0F | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080520181007010000000F02E40002002118100701000000EA
+# timestamp-refused t=34500us from instance 1: snmt.SN_status_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=03 CRC1=03 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=3 TR=0 DB=03 CRC2=E7 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100030300B400030003E7
+# timestamp-refused t=34500us from instance 1: spdo.treq.len9: sf1 ADR=3 ID=0x32 LE=9 CT=0x59 DB=010000443322110100 CRC1=C083 | sf2(UDID removed) ADRxSDN=2 ID=0x32 CT_hi=0x01 TADR=2 TR=0 DB=010000443322110100 CRC2=BA4F | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+03C80959010000443322110100C08300C8010200000000443322110100BA4F
+# timestamp-refused t=35000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=36000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=37000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x06 DB=211A1000 CRC1=05 | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E80406211A10000501E8000100D1
+# timestamp-refused t=38000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x06 DB=211A1000 CRC1=08 | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC0406211A10000802EC00020097
+# timestamp-refused t=41000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=42000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=45000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=46000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=49000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=50000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=53000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=54000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=57000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=58000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=60000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=61000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x07 DB=20181007 CRC1=A1 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040720181007A101E00001002118100785
+# timestamp-refused t=62000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x07 DB=2018100701000000 CRC1=5D | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080720181007010000005D02E40002002118100701000000EA
+# timestamp-refused t=63000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=64000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=65000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x08 DB=211A1000 CRC1=61 | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E80408211A10006101E8000100D1
+# timestamp-refused t=66000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x08 DB=211A1000 CRC1=6C | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC0408211A10006C02EC00020097
+# timestamp-refused t=69000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=70000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=73000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=74000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=77000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=78000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=81000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=82000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=85000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=86000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=88000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=89000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x09 DB=20181007 CRC1=C5 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040920181007C501E00001002118100785
+# timestamp-refused t=90000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x09 DB=2018100701000000 CRC1=CC | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E408092018100701000000CC02E40002002118100701000000EA
+# timestamp-refused t=91000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=92000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=93000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x0A DB=211A1000 CRC1=14 | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E8040A211A10001401E8000100D1
+# timestamp-refused t=94000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x0A DB=211A1000 CRC1=19 | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC040A211A10001902EC00020097
+# timestamp-refused t=97000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=98000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=101000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=102000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=105000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=106000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=109000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=110000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=113000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=114000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=116000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=117000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x0B DB=20181007 CRC1=B0 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040B20181007B001E00001002118100785
+# timestamp-refused t=118000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x0B DB=2018100701000000 CRC1=9E | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080B20181007010000009E02E40002002118100701000000EA
+# timestamp-refused t=119000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=120000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=121000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x0C DB=211A1000 CRC1=8B | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E8040C211A10008B01E8000100D1
+# timestamp-refused t=122000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x0C DB=211A1000 CRC1=86 | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC040C211A10008602EC00020097
+# timestamp-refused t=125000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=126000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=129000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=130000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=133000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=134000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=134500us from instance 1: spdo.data.len9: sf1 ADR=3 ID=0x30 LE=9 CT=0x41 DB=010000443322110200 CRC1=4CF8 | sf2(UDID removed) ADRxSDN=2 ID=0x30 CT_hi=0x05 TADR=0 TR=0 DB=010000443322110200 CRC2=EA2B | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+03C009410100004433221102004CF800C0050000000000443322110200EA2B
+# timestamp-refused t=137000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=138000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=141000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=142000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=144000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=145000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x0D DB=20181007 CRC1=2F | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040D201810072F01E00001002118100785
+# timestamp-refused t=146000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x0D DB=2018100701000000 CRC1=68 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080D20181007010000006802E40002002118100701000000EA
+# timestamp-refused t=147000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=148000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=149000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x0E DB=211A1000 CRC1=FE | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E8040E211A1000FE01E8000100D1
+# timestamp-refused t=150000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x0E DB=211A1000 CRC1=F3 | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC040E211A1000F302EC00020097
+# timestamp-refused t=153000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=154000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=157000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=158000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=161000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=162000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=165000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=166000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=169000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=170000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=172000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=173000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x0F DB=20181007 CRC1=5A | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0040F201810075A01E00001002118100785
+# timestamp-refused t=174000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x0F DB=2018100701000000 CRC1=3A | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4080F20181007010000003A02E40002002118100701000000EA
+# timestamp-refused t=175000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=176000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=177000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x10 DB=211A1000 CRC1=43 | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E80410211A10004301E8000100D1
+# timestamp-refused t=178000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x10 DB=211A1000 CRC1=4E | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC0410211A10004E02EC00020097
+# timestamp-refused t=181000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=182000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=185000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=186000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=189000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=190000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=193000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=194000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=197000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=198000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=200000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0
+# timestamp-refused t=201000us from instance 0: ssdo.req.20.1018.07: sf1 ADR=2 ID=0x38 LE=4 CT=0x11 DB=20181007 CRC1=E7 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181007 CRC2=85 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E0041120181007E701E00001002118100785
+# timestamp-refused t=202000us from instance 2: ssdo.resp.20.1018.07: sf1 ADR=1 ID=0x39 LE=8 CT=0x11 DB=2018100701000000 CRC1=65 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=2018100701000000 CRC2=EA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01E4081120181007010000006502E40002002118100701000000EA
+# timestamp-refused t=203000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# timestamp-refused t=204000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7
+# timestamp-refused t=205000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x12 DB=211A1000 CRC1=36 | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E80412211A10003601E8000100D1
+# timestamp-refused t=206000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x12 DB=211A1000 CRC1=3B | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC0412211A10003B02EC00020097
+# timestamp-refused t=209000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# timestamp-refused t=210000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# timestamp-refused t=213000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0202000000 CRC1=7D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0202000000 CRC2=36 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002020000007D03B0000100020200000036
+# 487 further frames of this scenario are not written

@@ -1,0 +1,3 @@
+# Lines of src/os_*.c that no host test can reach, one entry per line: FILE:LINES reason.
+# LINES like 57,59,61-62. `make cover` fails (tools/cover_gate.py) on a gap that is not listed.
+# Empty: the merged coverage of both variants is 100 % statement and branch (2026-11-28).

@@ -1,0 +1,5 @@
+# SNMT_SN_reset_guarding_SCM from an SN no SCM has assigned. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# no-scm t=100000us from instance 1: snmt.SN_reset_guarding_SCM: sf1 ADR=1 ID=0x2F LE=0 CT=0x00 DB= CRC1=3F | sf2 ADRxSDN=0 ID=0x2F CT_hi=0x00 TADR=1 TR=0 DB= CRC2=03 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01BC00003F00BC00010003
+# no-scm t=100000us from instance 2: snmt.SN_reset_guarding_SCM: sf1 ADR=1 ID=0x2F LE=0 CT=0x00 DB= CRC1=3F | sf2 ADRxSDN=0 ID=0x2F CT_hi=0x00 TADR=1 TR=0 DB= CRC2=03 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01BC00003F00BC00010003

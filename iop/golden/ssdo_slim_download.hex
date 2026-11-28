@@ -1,0 +1,5 @@
+# SLIM SSDO request and response (sub frame two has no payload). Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# timestamp-refused t=37000us from instance 0: ssdo-slim.req.21: sf1 ADR=2 ID=0x3A LE=4 CT=0x06 DB=211A1000 CRC1=05 | sf2(UDID removed) ADRxSDN=3 ID=0x3A CT_hi=0x00 TADR=1 TR=0 DB= CRC2=D0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E80406211A10000501E8000100D1
+# timestamp-refused t=38000us from instance 2: ssdo-slim.resp.21: sf1 ADR=1 ID=0x3B LE=4 CT=0x06 DB=211A1000 CRC1=08 | sf2(UDID removed) ADRxSDN=0 ID=0x3B CT_hi=0x00 TADR=2 TR=0 DB= CRC2=96 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+01EC0406211A10000802EC00020097

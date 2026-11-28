@@ -1,0 +1,5 @@
+# SNMT_Assign_SADR and SNMT_SADR_assigned. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=0us from instance 0: snmt.Assign_SADR: sf1 ADR=2 ID=0x2A LE=6 CT=0x00 DB=020000000002 CRC1=D1 | sf2 ADRxSDN=3 ID=0x2A CT_hi=0x00 TADR=1 TR=0 DB=020000000002 CRC2=FC | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02A80600020000000002D103A8000100020000000002FC
+# startup t=1000us from instance 2: snmt.SADR_assigned: sf1 ADR=1 ID=0x2B LE=6 CT=0x00 DB=020000000002 CRC1=68 | sf2 ADRxSDN=0 ID=0x2B CT_hi=0x00 TADR=2 TR=0 DB=020000000002 CRC2=16 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01AC06000200000000026800AC00020002000000000216

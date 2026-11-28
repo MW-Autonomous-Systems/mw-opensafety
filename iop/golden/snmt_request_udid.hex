@@ -1,0 +1,5 @@
+# SNMT_Request_UDID and SNMT_Response_UDID. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# udid-request t=60000us from instance 0: snmt.Request_UDID: sf1 ADR=2 ID=0x28 LE=0 CT=0x00 DB= CRC1=67 | sf2 ADRxSDN=3 ID=0x28 CT_hi=0x00 TADR=1 TR=0 DB= CRC2=1C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02A000006703A00001001C
+# udid-request t=61000us from instance 2: snmt.Response_UDID: sf1 ADR=1 ID=0x29 LE=6 CT=0x00 DB=020000000002 CRC1=0F | sf2 ADRxSDN=0 ID=0x29 CT_hi=0x00 TADR=2 TR=0 DB=020000000002 CRC2=4E | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01A406000200000000020F00A40002000200000000024E

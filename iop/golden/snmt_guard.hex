@@ -1,0 +1,5 @@
+# SNMT_SCM_guard_SN and the SN status response. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=635000us from instance 0: snmt.SCM_guard_SN: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=08 CRC1=77 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=08 CRC2=CB | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100087703B000010008CB
+# startup t=636000us from instance 2: snmt.SN_status_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=03 CRC1=03 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=03 CRC2=E9 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100030300B400020003E9

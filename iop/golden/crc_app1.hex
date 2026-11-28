@@ -1,0 +1,9 @@
+# Sub frames of spec V1.5.0 Annex App. 1 with the reference CRC appended (CRC-16 high byte first, as the Annex lists it). Zero initial value, no final XOR.
+# App1 vector 1: sub frame 1, CRC-8 poly 0x2F expected 0x3C: peer App.1 ok (0x3C); 1.4 uc_openSAFETY_CRC ok (0x3C); 1.4 table ok (0x3C); 1.4 bitwise calculator ok (0x3C)
+23C8083411223344556677883C
+# App1 vector 2: sub frame 2, CRC-8 poly 0xD5 expected 0x4F: peer App.1 ok (0x4F); 1.4 uc_openSAFETY_CRC ok (0x4F); 1.4 table DIFF (0x0); 1.4 bitwise calculator DIFF (0x0)
+22C812563011223344556677884F
+# App1 vector 3: sub frame 1, CRC-16 poly 0x5935 expected 0x374: peer App.1 ok (0x374); 1.4 uc_openSAFETY_CRC ok (0x374); 1.4 table DIFF (0xD258); 1.4 bitwise calculator DIFF (0x9354)
+23C8083411223344556677880374
+# App1 vector 4: sub frame 2, CRC-16 poly 0x755B expected 0x7031: peer App.1 ok (0x7031); 1.4 uc_openSAFETY_CRC ok (0x7031); 1.4 table DIFF (0x301D); 1.4 bitwise calculator DIFF (0x54C4)
+22C812563011223344556677887031

@@ -1,0 +1,5 @@
+# SNMT_SN_FAIL (refused timestamp) and SNMT_SN_ACK. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# timestamp-refused t=30000us from instance 2: snmt.SN_FAIL: sf1 ADR=1 ID=0x2D LE=3 CT=0x00 DB=070401 CRC1=A3 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=070401 CRC2=77 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40300070401A300B400020007040177
+# timestamp-refused t=32000us from instance 0: snmt.SN_ACK: sf1 ADR=2 ID=0x2C LE=3 CT=0x00 DB=0C0401 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0C0401 CRC2=C0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B003000C04018D03B00001000C0401C0

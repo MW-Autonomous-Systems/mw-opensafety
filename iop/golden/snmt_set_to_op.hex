@@ -1,0 +1,7 @@
+# SNMT_SN_set_to_OP, SN_busy, SN_status_OP. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=13000us from instance 0: snmt.SN_set_to_OP: sf1 ADR=2 ID=0x2C LE=5 CT=0x00 DB=0201000000 CRC1=8D | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0201000000 CRC2=C6 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B0050002010000008D03B00001000201000000C6
+# startup t=14000us from instance 2: snmt.SN_busy: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=09 CRC1=0A | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=09 CRC2=E0 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100090A00B400020009E0
+# startup t=34000us from instance 2: snmt.SN_status_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=03 CRC1=03 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=03 CRC2=E9 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B40100030300B400020003E9

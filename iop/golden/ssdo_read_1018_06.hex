@@ -1,0 +1,5 @@
+# SSDO read of 1018h sub 6: request and response. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=10000us from instance 0: ssdo.req.20.1018.06: sf1 ADR=2 ID=0x38 LE=4 CT=0x04 DB=20181006 CRC1=56 | sf2(UDID removed) ADRxSDN=3 ID=0x38 CT_hi=0x00 TADR=1 TR=0 DB=20181006 CRC2=AA | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no] sf2 over coded bytes:c8[2F=no D5=no]
+02E00404201810065601E000010021181006AA
+# startup t=11000us from instance 2: ssdo.resp.20.1018.06: sf1 ADR=1 ID=0x39 LE=12 CT=0x04 DB=201810060100000000000000 CRC1=2D33 | sf2(UDID removed) ADRxSDN=0 ID=0x39 CT_hi=0x00 TADR=2 TR=0 DB=201810060100000000000000 CRC2=B859 | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+01E40C042018100601000000000000002D3302E4000200211810060100000000000000B859

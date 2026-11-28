@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 MW Autonomous Systems (MW-AS)
+#
+# CI: build the toolchain image and run `make all` in it (job "all"); build the interop image
+# and run `make iop` against the openSAFETY 1.4 reference stack (job "iop"). Both jobs use the
+# same runner script as a developer: tools/run-in-container.sh.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the toolchain image
+        run: docker build -t mwos-tool:0.1 -f docker/toolchain.Dockerfile docker
+      - name: make all
+        run: tools/run-in-container.sh all
+
+  iop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the interop image (clones the 1.4 mirror at a pinned commit)
+        run: docker build -t mwos-iop:0.1 -f docker/iop.Dockerfile docker
+      - name: make iop
+        run: tools/run-in-container.sh -i mwos-iop:0.1 iop

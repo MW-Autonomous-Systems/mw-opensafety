@@ -1,0 +1,5 @@
+# SNMT_assign_UDID_SCM and SNMT_assigned_UDID_SCM. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=2000us from instance 0: snmt.assign_UDID_SCM: sf1 ADR=2 ID=0x2C LE=7 CT=0x00 DB=0E020000000001 CRC1=F3 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=0E020000000001 CRC2=A4 | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B007000E020000000001F303B00001000E020000000001A4
+# startup t=3000us from instance 2: snmt.assigned_UDID_SCM: sf1 ADR=1 ID=0x2D LE=7 CT=0x00 DB=0F020000000001 CRC1=41 | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=0F020000000001 CRC2=2F | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+01B407000F0200000000014100B40002000F0200000000012F

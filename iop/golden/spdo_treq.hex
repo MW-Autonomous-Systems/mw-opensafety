@@ -1,0 +1,5 @@
+# SPDO with time request (TReq), CMD and STS payload. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=34500us from instance 1: spdo.treq.len9: sf1 ADR=3 ID=0x32 LE=9 CT=0x59 DB=010000443322110100 CRC1=C083 | sf2(UDID removed) ADRxSDN=2 ID=0x32 CT_hi=0x01 TADR=2 TR=0 DB=010000443322110100 CRC2=BA4F | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+03C80959010000443322110100C08300C8010200000000443322110100BA4F
+# startup t=34000us from instance 2: spdo.treq.len12: sf1 ADR=2 ID=0x32 LE=12 CT=0x54 DB=010044332211000000000100 CRC1=54BA | sf2(UDID removed) ADRxSDN=3 ID=0x32 CT_hi=0x01 TADR=3 TR=0 DB=010044332211000000000100 CRC2=8B8D | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+02C80C5401004433221100000000010054BA01C80103000000443322110000000001008B8D

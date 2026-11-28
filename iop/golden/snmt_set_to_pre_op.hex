@@ -1,0 +1,5 @@
+# SNMT_SN_set_to_PRE_OP and SN_status_PRE_OP. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# param-mismatch t=12000us from instance 0: snmt.SN_set_to_PRE_OP: sf1 ADR=2 ID=0x2C LE=1 CT=0x00 DB=00 CRC1=20 | sf2 ADRxSDN=3 ID=0x2C CT_hi=0x00 TADR=1 TR=0 DB=00 CRC2=9C | sdn=1 sf1:c8[2F=ok D5=no] sf2:c8[2F=ok D5=no]
+02B00100002003B0000100009C
+# param-mismatch t=13000us from instance 2: snmt.SN_status_PRE_OP: sf1 ADR=1 ID=0x2D LE=1 CT=0x00 DB=01 CRC1=5D | sf2 ADRxSDN=0 ID=0x2D CT_hi=0x00 TADR=2 TR=0 DB=01 CRC2=B7 | sdn=1 sf1:c8[2F=ok D5=ok] sf2:c8[2F=ok D5=no]
+01B40100015D00B400020001B7

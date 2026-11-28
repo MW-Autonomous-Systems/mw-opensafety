@@ -1,0 +1,7 @@
+# SPDO Data_Only CMD (9 byte payload, CRC-16), three periods. Frames made by the openSAFETY 1.4 stack (wire order, sub frame one first).
+# startup t=234500us from instance 1: spdo.data.len9: sf1 ADR=3 ID=0x31 LE=9 CT=0x29 DB=010000443322110300 CRC1=6525 | sf2(UDID removed) ADRxSDN=2 ID=0x31 CT_hi=0x09 TADR=0 TR=0 DB=010000443322110300 CRC2=763C | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+03C40929010000443322110300652500C4090000000000443322110300763C
+# startup t=334500us from instance 1: spdo.data.len9: sf1 ADR=3 ID=0x31 LE=9 CT=0x11 DB=010000443322110400 CRC1=8E6C | sf2(UDID removed) ADRxSDN=2 ID=0x31 CT_hi=0x0D TADR=0 TR=0 DB=010000443322110400 CRC2=56BD | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+03C409110100004433221104008E6C00C40D000000000044332211040056BD
+# startup t=434500us from instance 1: spdo.data.len9: sf1 ADR=3 ID=0x31 LE=9 CT=0xF9 DB=010000443322110500 CRC1=BC6E | sf2(UDID removed) ADRxSDN=2 ID=0x31 CT_hi=0x10 TADR=0 TR=0 DB=010000443322110500 CRC2=B1EB | sdn=1 sf1:c16[5935=no 755B=lo-first] sf2:c16[5935=no 755B=lo-first] sf2 over coded bytes:c16[5935=no 755B=no]
+03C409F9010000443322110500BC6E00C4100000000000443322110500B1EB

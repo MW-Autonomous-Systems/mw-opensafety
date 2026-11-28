@@ -1,0 +1,2 @@
+# spdo_data_cmd: adr=0x20 sdn=5 id6=0x31 ct=0x1234 n=9 tadr=0x0 tr=0 udid=a0a1a2a3a4a5
+20 c4 09 34 10 20 30 40 50 60 70 80 90 2b f9 85 65 b0 a3 a4 b5 20 30 40 50 60 70 80 90 07 2f

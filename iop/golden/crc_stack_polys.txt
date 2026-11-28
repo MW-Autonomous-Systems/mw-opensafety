@@ -1,0 +1,9 @@
+# CRC polynomials the openSAFETY 1.4 stack used, from 983 captured frames
+short frames (LE <= 8, CRC-8): 851
+  sf1 poly 0x2F matches: 851
+  sf2 poly 0x2F matches: 851
+  sf2 poly 0xD5 matches: 0
+long frames (LE > 8, CRC-16): 132
+  sf1 poly 0x5935 matches: 0
+  sf1 poly 0x755B matches: 132
+  sf2 poly 0x755B hi-first matches: 0
