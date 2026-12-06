@@ -87,7 +87,7 @@ void tbs_run_ct(tbs_node_t *n, uint32_t ct)
 }
 
 void tbs_pf(os_frame_t *f, const tbs_node_t *n, uint8_t id6, uint16_t ct, uint8_t tr,
-            uint16_t tadr, uint8_t seq, uint8_t rsv, uint8_t app0)
+            uint16_t tadr, uint8_t seq, uint8_t ct_hi_xor, uint8_t app0)
 {
     uint8_t len = n->cfg.rx[0].payload_len;
     uint8_t i;
@@ -103,7 +103,13 @@ void tbs_pf(os_frame_t *f, const tbs_node_t *n, uint8_t id6, uint16_t ct, uint8_
         f->db[i] = (i < len - 2u) ? (uint8_t)(app0 + i) : 0u;
     }
     f->db[len - 2u] = seq;
-    f->db[len - 1u] = rsv;
+    f->db[len - 1u] = (uint8_t)((ct >> 8) ^ ct_hi_xor); /* 0: the right ct_hi */
+}
+
+void tbs_set_ct(os_frame_t *f, uint16_t ct)
+{
+    f->ct = ct;
+    f->db[f->le - 1u] = (uint8_t)(ct >> 8);
 }
 
 void tbs_pdata(os_frame_t *f, tbs_node_t *n, uint8_t v)
@@ -116,7 +122,7 @@ void tbs_pdata(os_frame_t *f, tbs_node_t *n, uint8_t v)
 void tbs_pdata_ideal(os_frame_t *f, tbs_node_t *n, uint8_t v)
 {
     tbs_pdata(f, n, v);
-    f->ct = (uint16_t)(os_spdo_ct() - n->leg + n->off);
+    tbs_set_ct(f, (uint16_t)(os_spdo_ct() - n->leg + n->off));
 }
 
 os_rej_t tbs_feed(tbs_node_t *n, const os_frame_t *f)

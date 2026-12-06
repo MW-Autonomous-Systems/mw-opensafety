@@ -47,10 +47,13 @@ void tbs_passes(tbs_node_t *n, uint32_t passes);
 void tbs_run_ct(tbs_node_t *n, uint32_t ct);
 /**
  * Fill a frame as the peer sends it. Args: f, n, id6 (with valid bit), peer ct, tr, tadr, seq,
- * rsv, app0 (app bytes app0, app0+1, ...). adr is the Rx SADR, SDN 5.
+ * ct_hi_xor (0: the right ct_hi, the high byte of ct; else XORed into it), app0 (app bytes
+ * app0, app0+1, ...). adr is the Rx SADR, SDN 5.
  */
 void tbs_pf(os_frame_t *f, const tbs_node_t *n, uint8_t id6, uint16_t ct, uint8_t tr,
-            uint16_t tadr, uint8_t seq, uint8_t rsv, uint8_t app0);
+            uint16_t tadr, uint8_t seq, uint8_t ct_hi_xor, uint8_t app0);
+/** Set the CT of an SPDO frame and its ct_hi byte to match. Args: f, ct. */
+void tbs_set_ct(os_frame_t *f, uint16_t ct);
 /** Peer Data_Only frame now (valid bit v) with the next sequence number. Args: f, n, v. */
 void tbs_pdata(os_frame_t *f, tbs_node_t *n, uint8_t v);
 /** Feed a frame to the node at tbs_now. Returns: the os_spdo_rx result. */

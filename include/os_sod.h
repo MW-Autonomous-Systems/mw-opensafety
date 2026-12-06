@@ -67,7 +67,7 @@ typedef struct {
     uint8_t flags;          /* b0 enable held, b1 stop this device, b2 stop all, b3 E-STOP */
     uint32_t install_code;
     uint8_t seq;
-    uint8_t rsv;
+    uint8_t ct_hi;
 } os_cmd_t;
 
 /** STS record 6100h in host order (device to controller). */
@@ -78,7 +78,7 @@ typedef struct {
     uint16_t fault_code;    /* FFFFh none */
     uint8_t echo_seq;
     uint8_t seq;
-    uint8_t rsv;
+    uint8_t ct_hi;
 } os_sts_t;
 
 /** The 14 diagnosis counters of object 1004h, in sub-index order. */

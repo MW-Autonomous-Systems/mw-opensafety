@@ -6,12 +6,14 @@ stack's SPDO:
 
 | Frame | Direction | Payload (little endian) |
 |---|---|---|
-| CMD, 9 bytes | controller to device | device ID u16, flags u8, install code u32, seq u8, reserved u8 |
-| STS, 12 bytes | device to controller | device ID u16, install code u32, state u8, fault code u16, echo seq u8, seq u8, reserved u8 |
+| CMD, 9 bytes | controller to device | device ID u16, flags u8, install code u32, seq u8, ct_hi u8 |
+| STS, 12 bytes | device to controller | device ID u16, install code u32, state u8, fault code u16, echo seq u8, seq u8, ct_hi u8 |
 
 CMD flags: b0 enable held, b1 stop this device, b2 stop all devices, b3 E-STOP, b4 to b7 must
-be 0. The two records are SOD objects 6000h (CMD) and 6100h (STS) of `os_sod`; `seq` and the
-reserved byte are the rolling sequence byte and the reserved byte of the SPDO.
+be 0. The two records are SOD objects 6000h (CMD) and 6100h (STS) of `os_sod`; `seq` and
+`ct_hi` are the rolling sequence byte and the high byte of the frame's own CT, both owned by
+the SPDO engine (a receiver rejects a frame whose `ct_hi` is not the high byte of its CT, which
+closes a splice of two sub frames of different frames).
 
 ## Rules the example implements
 

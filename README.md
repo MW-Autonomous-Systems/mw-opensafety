@@ -39,7 +39,7 @@ The stack implements a subset of EPSG WDP 304 V1.5.0 (openSAFETY safety node):
 | Area | Supported | Not supported |
 |---|---|---|
 | Frames | SPDO (Data_Only, TReq, TRes), SSDO (long ID), SNMT; SF1 and SF2 compare, SDN coding, SCM UDID coding; CRC-8, CRC-16, CRC-32 tables with init and roll check | slim SSDO (rejected as TYPE), 40-bit CT, Init CT, `assign_Init_CT` |
-| SPDO | one Tx and one Rx SPDO per SN instance, time synchronisation, delay and sequence checks, connection valid bit | additional SPDOs, `assign_additional_SADR` |
+| SPDO | one Tx and one Rx SPDO per SN instance, time synchronisation, delay and sequence checks, connection valid bit; the last payload byte is `ct_hi`, the high byte of the frame's own CT, checked by the receiver (cause `OS_REJ_CT_HI`), so a splice of two sub frames of different frames is rejected | additional SPDOs, `assign_additional_SADR` |
 | SSDO | server: upload initiate (expedited read) and aborts | any write (every download is refused), segments, client, slim upload |
 | SOD | static dictionary, commissioned parameter block in two flash slots with CRC-32 blocks, background re-check | writing the SOD over the bus, additional parameter sets, user parameters, block transfer |
 | SNMT | SN: INIT, PRE-OP, OPERATIONAL, assign SADR, assign UDID, set_to_OP/PRE-OP, guarding, reset guarding, SN_FAIL, SN_ACK | extended services of the full state machine beyond the list above |
@@ -170,18 +170,18 @@ Run as `make <target>` inside the image, or `tools/run-in-container.sh <target>`
 
 ## Test gates and results
 
-Results of one `make all` run (2026-11-28, inside `mwos-tool:0.1`, every gate passed):
+Results of one `make all` run (2026-12-06, inside `mwos-tool:0.1`, every gate passed):
 
 | Gate | Result |
 |---|---|
-| Unit tests, host | DEVICE 286 passed, CONTROLLER 297 passed, 0 failed (about 4.5 million checks each) |
+| Unit tests, host | DEVICE 288 passed, CONTROLLER 299 passed, 0 failed (about 4.6 million checks each) |
 | Integration | 14 of 14: one controller and seven devices in one process, including the 600 s loss and jitter soaks (OST-STK-13, -14) |
-| Big-endian (`qemu-armeb`) | DEVICE 286, CONTROLLER 297, integration 14 of 14, 0 failed |
-| Error classes (`make err`) | 63 tests per configuration, 104.7 million checks each, 0 failed |
+| Big-endian (`qemu-armeb`) | DEVICE 288, CONTROLLER 299, integration 14 of 14, 0 failed |
+| Error classes (`make err`) | 64 tests per configuration, 104.7 million checks each, 0 failed |
 | Sanitizers | every suite under ASan and UBSan, both configurations, clean |
 | Fuzz | 10^6 seeded patterns per configuration on the receive chain and a whole node, clean |
 | Mutants | both killed (`os_frame_dec` by OST_ERR_06, `os_spdo_rx` by OST_ERR_10) |
-| Coverage of `src/os_*.c` | 100 % statement (2532 of 2532) and 100 % branch (1637 of 1637), both configurations merged; no gaps listed |
+| Coverage of `src/os_*.c` | 100 % statement (2532 of 2532) and 100 % branch (1635 of 1635), both configurations merged; no gaps listed |
 | Residual error (`make rs`) | 99 values (Tab. 124 and extra rows), 0 mismatches, 0 cases above 1e-9 per hour at the 100 ms refresh |
 | Stack depth of the pass | device 644 B, controller 748 B, against the 2,048 B budget (`stack_budget_bytes`) |
 | Static checks | headers alone, `-fanalyzer`, cppcheck, banned constructs, libc-free libraries, size limits: pass |
@@ -197,13 +197,13 @@ library without the example and without the TMS570 seam, bytes:
 | Module | Device text | Controller text |
 |---|---|---|
 | os_frame (+ os_crc) | 4,313 | 4,313 |
-| os_spdo | 2,422 | 2,422 |
+| os_spdo | 2,428 | 2,428 |
 | os_sod | 5,697 | 6,052 |
 | os_ssdo | 566 | 566 |
 | os_snmt (+ os_scm) | 1,144 | 2,694 |
 | os_port | 1,302 | 1,326 |
-| os_stack | 1,380 | 1,724 |
-| **Total flash (text + data)** | **16,828** | **19,101** |
+| os_stack | 1,388 | 1,732 |
+| **Total flash (text + data)** | **16,842** | **19,115** |
 | **RAM (data + bss)** | **976** | **4,450** |
 
 The TMS570 seam adds 698 B of text. The ARM-state libraries are built too; `reports/last/` holds

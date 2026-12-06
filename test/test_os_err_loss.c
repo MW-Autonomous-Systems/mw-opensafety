@@ -205,7 +205,7 @@ OS_TEST(OST_ERR_31)
 
     eb_boot(0u);
     eb_next_fields(&f);
-    f.ct = (uint16_t)(f.ct + 2u * TBS_LEG_CT); /* delay computes below the minimum */
+    tbs_set_ct(&f, (uint16_t)(f.ct + 2u * TBS_LEG_CT)); /* delay computes below the minimum */
     eb_snap(&b);
     ev = eb_deliver(dg, eb_bytes(&f, dg));
     OS_CHECK_EQ_U32(ev.rej, OS_REJ_EARLY);

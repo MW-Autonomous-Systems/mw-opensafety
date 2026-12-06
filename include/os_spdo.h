@@ -5,9 +5,10 @@
  * os_spdo.h: public interface of the Tx and Rx SPDO engine: time synchronisation, safety
  * check time (SCT), rolling sequence byte, data mapping gate.
  *
- * One SPDO pair per SN instance: Tx = CMD (CONTROLLER) or STS (DEVICE), Rx the other one. The last
- * two
- * payload bytes are the rolling sequence number and a reserved byte 0, owned by this module.
+ * One SPDO pair per SN instance: Tx = CMD (CONTROLLER) or STS (DEVICE), Rx the other one. The
+ * last two payload bytes are the rolling sequence number and ct_hi, the high byte of the
+ * frame's own CT (binds both CT halves under CRC1, closes the sub frame splice), owned by this
+ * module.
  * Reject causes are counted through os_frame_reject (no array here).
  */
 #ifndef OS_SPDO_H
@@ -16,17 +17,17 @@
 #include "os_frame.h"
 #include "os_types.h"
 
-/** App bytes per SPDO: CMD 7 (payload 9), STS 10 (payload 12); then seq and rsv. */
+/** App bytes per SPDO: CMD 7 (payload 9), STS 10 (payload 12); then seq and ct_hi. */
 #define OS_SPDO_APP_MAX 10u
 /** Build-time cap on consecutive TReq per set (key spdo.m_treq, 1..4). */
 #define OS_SPDO_M_MAX 4u
 /**
- * Payload length of CMD (CONTROLLER to DEVICE), device_id u16, flags, install_code u32, seq, rsv.
+ * Payload length of CMD (CONTROLLER to DEVICE), device_id u16, flags, install_code u32, seq, ct_hi.
  */
 #define OS_SPDO_PAYLOAD_CMD 9u
 /** Payload length of STS (DEVICE to CONTROLLER). */
 #define OS_SPDO_PAYLOAD_STS 12u
-/** App bytes of CMD and STS (payload less the sequence and reserved bytes). */
+/** App bytes of CMD and STS (payload less the sequence and ct_hi bytes). */
 #define OS_SPDO_APP_CMD 7u
 #define OS_SPDO_APP_STS 10u
 /** App bytes of an unsynchronised frame kept for os_spdo_rx_peek (CMD only). */

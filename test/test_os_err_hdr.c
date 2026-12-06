@@ -150,10 +150,11 @@ OS_TEST(OST_ERR_07)
     eb_pc3(&b);
     eb_pc4();
     /* CT: the low byte is in sub frame 1 and the high byte in sub frame 2; with valid CRCs a
-     * CT that is not newer than the last one is cause OLD_CT, a CT far ahead is EARLY (P3). */
+     * CT that is not newer than the last one is cause OLD_CT, a CT far ahead with its own ct_hi
+     * is EARLY, with a foreign one CT_HI. */
     eb_boot(0u);
     eb_next_fields(&f);
-    f.ct = eb.n.s.rx[0].last_ct; /* equal to the last accepted one: not newer */
+    tbs_set_ct(&f, eb.n.s.rx[0].last_ct); /* equal to the last accepted one: not newer */
     eb_snap(&b);
     ev = eb_deliver(dg, eb_bytes(&f, dg));
     eb_pc1(&b, ev);

@@ -269,7 +269,7 @@ static void build_data(UINT8 i)
   add(i, IDX_CMD, 2U, a5, EPLS_k_UINT8, 1U, &d_stop, &r->cmd.flags, NULL);
   add(i, IDX_CMD, 3U, a5, EPLS_k_UINT32, 4U, &d_u32, &r->cmd.install, NULL);
   add(i, IDX_CMD, 4U, a5, EPLS_k_UINT8, 1U, &d_u8, &r->cmd.seq, NULL);
-  add(i, IDX_CMD, 5U, a5, EPLS_k_UINT8, 1U, &d_u8, &r->cmd.rsv, NULL);
+  add(i, IDX_CMD, 5U, a5, EPLS_k_UINT8, 1U, &d_u8, &r->cmd.ct_hi, NULL);
   add_n(i, IDX_STS, 7U);
   add(i, IDX_STS, 1U, a7, EPLS_k_UINT16, 2U, &d_u16, &r->sts.device_id, NULL);
   add(i, IDX_STS, 2U, a7, EPLS_k_UINT32, 4U, &d_u32, &r->sts.install, NULL);
@@ -277,7 +277,7 @@ static void build_data(UINT8 i)
   add(i, IDX_STS, 4U, a7, EPLS_k_UINT16, 2U, &d_fault, &r->sts.fault, NULL);
   add(i, IDX_STS, 5U, a7, EPLS_k_UINT8, 1U, &d_u8, &r->sts.echo, NULL);
   add(i, IDX_STS, 6U, a7, EPLS_k_UINT8, 1U, &d_u8, &r->sts.seq, NULL);
-  add(i, IDX_STS, 7U, a7, EPLS_k_UINT8, 1U, &d_u8, &r->sts.rsv, NULL);
+  add(i, IDX_STS, 7U, a7, EPLS_k_UINT8, 1U, &d_u8, &r->sts.ct_hi, NULL);
 }
 
 /** SCM lists: C400h + n SADR-DVI rows (sub 1..15), CC00h + sadr UDID rows. */

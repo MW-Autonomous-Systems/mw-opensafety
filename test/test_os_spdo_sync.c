@@ -4,8 +4,9 @@
  *
  * test_os_spdo_sync.c: tests of the time synchronisation: ideal link, delay window of the TRes,
  * lost sets and the cycle, ignored TRes in Wait ts and Wait td, two nodes starting together.
- * Test ids: OST-SPDO-13 to 16, 21 (OST-SPDO-40 waits for the bench: 1.4 peer).
+ * Test ids: OST-SPDO-13 to 16, 14B, 21 (OST-SPDO-40 waits for the bench: 1.4 peer).
  */
+#include "../src/os_spdo_priv.h" /* the Rx flag bits of the engine */
 #include "os_test.h"
 #include "tb_frame.h"
 #include "tb_spdo.h"
@@ -27,8 +28,8 @@ OS_TEST(OST_SPDO_13)
     OS_CHECK_EQ_U32(f.id6 & 1u, 1u); /* our Tx now carries valid 1 */
 }
 
-/** TReq built, the answer comes after delay CT: returns the feed result; n left as is. */
-static os_rej_t answer_after(tbs_node_t *n, uint32_t delay)
+/** TReq built, the answer (ct_hi XORed with ct_hi_xor) after delay CT: returns the feed result. */
+static os_rej_t answer_xor(tbs_node_t *n, uint32_t delay, uint8_t ct_hi_xor)
 {
     os_frame_t f;
     os_frame_t q;
@@ -41,8 +42,14 @@ static os_rej_t answer_after(tbs_node_t *n, uint32_t delay)
         return OS_REJ_INTERNAL;
     }
     tbs_adv(delay * OS_CT_US - (os_spdo_ct() - q.ct) * OS_CT_US); /* exactly delay CT since t0 */
-    tbs_pf(&f, n, 0x35u, 1234u, q.tr, TBS_SADR_A, n->seq, 0u, 0x40u);
+    tbs_pf(&f, n, 0x35u, 1234u, q.tr, TBS_SADR_A, n->seq, ct_hi_xor, 0x40u);
     return tbs_feed(n, &f);
+}
+
+/** As answer_xor with the right ct_hi. */
+static os_rej_t answer_after(tbs_node_t *n, uint32_t delay)
+{
+    return answer_xor(n, delay, 0u);
 }
 
 OS_TEST(OST_SPDO_14)
@@ -61,6 +68,23 @@ OS_TEST(OST_SPDO_14)
     OS_CHECK_EQ_U32(os_spdo_rx_sync_ok(&n.s, 0u), 0u);
     OS_CHECK_EQ_U32(n.s.rx[0].ts_state, TS_REQ); /* ignored: state unchanged */
     OS_CHECK_EQ_U32(os_stat_get(OS_REJ_TR), 1u);
+}
+
+/* A TRes whose ct_hi is not the high byte of its CT is rejected before the sync step: the time
+ * reference and the sync state stay as they were; the same TRes with the right byte syncs. */
+OS_TEST(OST_SPDO_14B)
+{
+    tbs_node_t n;
+    OS_CHECK_EQ_U32(answer_xor(&n, OS_SPDO_MIN_DELAY_CT, 1u), OS_REJ_CT_HI);
+    OS_CHECK_EQ_U32(os_stat_get(OS_REJ_CT_HI), 1u);
+    OS_CHECK_EQ_U32(os_spdo_rx_sync_ok(&n.s, 0u), 0u);
+    OS_CHECK_EQ_U32(n.s.rx[0].ts_state, TS_REQ); /* no answer taken: the set is still open */
+    OS_CHECK_EQ_U32(n.s.rx[0].flags & OS_SPDO_RXF_REF_VALID, 0u); /* no time reference */
+    OS_CHECK_EQ_U32(n.s.rx[0].ref_p, 0u);
+    OS_CHECK_EQ_U32(n.s.rx[0].ref_c, 0u);
+    OS_CHECK_EQ_U32(os_stat_get(OS_REJ_TR), 0u);
+    OS_CHECK_EQ_U32(answer_after(&n, OS_SPDO_MIN_DELAY_CT), OS_REJ_NONE); /* a fresh node */
+    OS_CHECK_EQ_U32(os_spdo_rx_sync_ok(&n.s, 0u), 1u);
 }
 
 OS_TEST(OST_SPDO_15)

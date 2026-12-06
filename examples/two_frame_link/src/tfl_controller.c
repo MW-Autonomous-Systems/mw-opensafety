@@ -41,7 +41,7 @@ void tfl_controller_cmd(uint8_t link, uint8_t flags)
     f.install_code = tfl_i_install[link];
     f.flags = want;
     f.seq = 0u; /* stamped by os_spdo */
-    f.rsv = 0u;
+    f.ct_hi = 0u; /* stamped by os_spdo */
     tfl_i_io.cmd_set(tfl_i_io.ctx, link, &f);
     tfl_i_io.tx_put(tfl_i_io.ctx, link);
     kind = tx_kind(l->sent, want);

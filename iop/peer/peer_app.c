@@ -200,6 +200,9 @@ static void produce(UINT8 inst, UINT32 ct)
     r->cmd.flags = osp_p.cmd_flags;
   }
   *seq = (UINT8)(before + 1U);
+  /* Reason: ct_hi, the last payload byte, is the high byte of the frame CT (sub frame splice). */
+  r->sts.ct_hi = (UINT8)(ct >> 8);
+  r->cmd.ct_hi = (UINT8)(ct >> 8);
   SPDO_BuildTxSpdo(inst, ct, &left);
   if (left != 0U) { *seq = before; }   /* no frame left the stack: do not burn a number */
 }

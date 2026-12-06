@@ -288,7 +288,7 @@ OS_TEST_DEVICE(OST_APP_14)
     OS_CHECK_EQ_U32(tba[0].puts, 4u);
     OS_CHECK_EQ_U32(tba[0].last_sts.echo_seq, 9u);
     OS_CHECK_EQ_U32(tba[0].sts_sets, 4u);
-    OS_CHECK_EQ_U32(tba[0].last_sts.seq | tba[0].last_sts.rsv, 0u); /* os_spdo stamps these */
+    OS_CHECK_EQ_U32(tba[0].last_sts.seq | tba[0].last_sts.ct_hi, 0u); /* os_spdo stamps these */
 }
 
 OS_TEST_DEVICE(OST_APP_15)

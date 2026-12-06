@@ -282,7 +282,7 @@ static void peer_frame(void)
     uint32_t q;
 
     eb_next_fields(&f);
-    f.ct = (uint16_t)((int32_t)f.ct + eb.step_ct + drift_ct());
+    tbs_set_ct(&f, (uint16_t)((int32_t)f.ct + eb.step_ct + drift_ct()));
     if (eb.tres_left != 0u) {
         f.id6 = 0x35u;
         f.cls = (uint8_t)OS_FT_SPDO_TRES;

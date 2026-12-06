@@ -73,8 +73,8 @@ they are the 1.4 demo defaults or a stated stand-in and the bench settles them: 
 
 ## Profile and stack scaling (`peer/cfg/EPLScfg.h`)
 
-One SPDO pair per link. CMD 9 byte (device_id u16, flags u8, install_code u32, seq u8, rsv u8) and
-STS 12 byte (device_id u16, install_code u32, state u8, fault_code u16, echo_seq u8, seq u8, rsv u8)
+One SPDO pair per link. CMD 9 byte (device_id u16, flags u8, install_code u32, seq u8, ct_hi u8) and
+STS 12 byte (device_id u16, install_code u32, state u8, fault_code u16, echo_seq u8, seq u8, ct_hi u8)
 as SOD objects 6000h (5 entries) and 6100h (7 entries). Both are above 8 byte, so CRC-16 is used.
 16-bit CT (the 1.4 stack has no 40-bit CT). `EPLS_cfg_MAX_INSTANCES` 8 (instance 0 = SCM node,
 1 to 7 = SNs), `EPLS_cfg_MAX_PYLD_LEN` 12, SCM list of 14 nodes (both ends of 7 links). The

@@ -152,7 +152,7 @@ static int build_frame(os_spdo_t *s, uint8_t t, os_frame_t *out, uint32_t now_us
         out->db[i] = (i < len - OS_SPDO_TAIL_BYTES) ? x->app[i] : 0u;
     }
     out->db[len - OS_SPDO_TAIL_BYTES] = x->seq; /* every frame of any type counts up (2.5) */
-    out->db[len - 1u] = OS_SPDO_RSV_VALUE;
+    out->db[len - 1u] = (uint8_t)(ct >> OS_SPDO_CT_HI_SHIFT); /* ct_hi: splice guard */
     x->seq++;
     x->last_tx_ct = ct;
     x->flags |= OS_SPDO_TXF_CT_VALID;

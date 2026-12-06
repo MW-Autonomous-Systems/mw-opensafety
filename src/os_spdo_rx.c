@@ -27,7 +27,7 @@ static os_rej_t reject(os_rej_t cause)
 }
 
 /**
- * Checks 2 to 4: length, frame type, Data_Only reserved fields.
+ * Checks 2 to 4 and the CT high byte: length, frame type, Data_Only reserved fields, ct_hi.
  * Args: r, f. Returns: NONE or the cause (counted).
  */
 static os_rej_t check_shape(const os_spdo_rx_t *r, const os_frame_t *f)
@@ -43,6 +43,14 @@ static os_rej_t check_shape(const os_spdo_rx_t *r, const os_frame_t *f)
      * Data_Only frame must be 0, else the payload is not used. */
     if (f->cls == (uint8_t)OS_FT_SPDO_DATA && (f->tr != 0u || f->tadr != 0u)) {
         return reject(OS_REJ_TYPE);
+    }
+    /* Reason: the last payload byte must be the high byte of the frame's own CT. CT low is in
+     * SF1 (CRC1), CT high in SF2 (CRC2); the sub frame compare never sees the CT, so a splice
+     * of SF1 of one frame with SF2 of another with equal payload gives a CT no sender
+     * produced. ct_hi in the payload binds both halves under CRC1. It is checked before the
+     * CT order and the TRes sync so a spliced TRes never touches the time reference. */
+    if (f->db[r->cfg->payload_len - 1u] != (uint8_t)(f->ct >> OS_SPDO_CT_HI_SHIFT)) {
+        return reject(OS_REJ_CT_HI);
     }
     return OS_REJ_NONE;
 }
@@ -200,9 +208,6 @@ static os_rej_t consume(os_spdo_t *s, os_spdo_rx_t *r, const os_frame_t *f, uint
     rej = check_sync(r, f);
     if (rej == OS_REJ_NONE) {
         rej = check_delay(r, f, now_us);
-    }
-    if (rej == OS_REJ_NONE && f->db[r->cfg->payload_len - 1u] != OS_SPDO_RSV_VALUE) {
-        rej = reject(OS_REJ_RSVD);
     }
     if (rej != OS_REJ_NONE) {
         return rej;

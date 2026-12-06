@@ -3,6 +3,29 @@
 All notable changes are listed here. The format follows Keep a Changelog; versions follow
 Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Wire change: the last SPDO payload byte (until now a reserved byte sent as 0) is `ct_hi`, the
+  high byte of the frame's own CT. `os_spdo_tx` writes it in every SPDO type (Data_Only, TReq,
+  TRes); `os_spdo_rx` rejects a frame whose `ct_hi` is not `(uint8_t)(ct >> 8)`, in the shape
+  check, before the CT order, the TRes sync and the delay checks. A frame that fails two checks
+  now counts the earlier one. SOD indexes, sub-indexes and payload lengths are unchanged.
+- Reject cause `OS_REJ_RSVD` is renamed `OS_REJ_CT_HI` (same enum position, same counter index).
+  The record field `rsv` of `os_cmd_t` and `os_sts_t` is renamed `ct_hi`; `os_stack_pass` writes
+  the received frame's `ct_hi` into the SOD record. `OS_SPDO_RSV_VALUE` is removed.
+- The openSAFETY 1.4 interop peer sets `ct_hi` before `SPDO_BuildTxSpdo`.
+
+### Security
+
+- Closed a sub frame splice: a network element that joined SF1 of one frame with SF2 of another
+  frame with a byte-equal payload (two frames 256 frames apart share the sequence byte) produced a
+  frame that passed both CRCs and the sub frame compare with a CT no sender produced (low byte of
+  one frame, high byte of the other). `ct_hi` in the payload binds both CT halves under CRC1 and
+  the compare forces the SF2 copy to match. Tests: OST-ERR-17B (changed), OST-ERR-17C (new),
+  OST-SPDO-23 (changed), OST-SPDO-14B (new).
+
 ## [0.1.0] - 2026-11-28
 
 First public release, from MW Autonomous Systems (MW-AS).

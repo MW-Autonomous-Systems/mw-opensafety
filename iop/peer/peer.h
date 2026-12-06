@@ -111,10 +111,10 @@ extern osp_node_t osp_node[EPLS_cfg_MAX_INSTANCES];
 
 /* SPDO payload records (CMD 9 byte, STS 12 byte), pointed at by SOD objects 6000h and 6100h. */
 typedef struct {
-  UINT16 device_id; UINT8 flags; UINT32 install; UINT8 seq; UINT8 rsv;
+  UINT16 device_id; UINT8 flags; UINT32 install; UINT8 seq; UINT8 ct_hi;
 } osp_cmd_t;
 typedef struct {
-  UINT16 device_id; UINT32 install; UINT8 state; UINT16 fault; UINT8 echo; UINT8 seq; UINT8 rsv;
+  UINT16 device_id; UINT32 install; UINT8 state; UINT16 fault; UINT8 echo; UINT8 seq; UINT8 ct_hi;
 } osp_sts_t;
 typedef struct { osp_cmd_t cmd; osp_sts_t sts; } osp_rec_t;
 extern osp_rec_t osp_rec[EPLS_cfg_MAX_INSTANCES];

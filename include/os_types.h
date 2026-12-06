@@ -67,7 +67,7 @@ typedef enum {
     OS_REJ_NOT_SYNCED, /* connection valid 0 or no time reference */
     OS_REJ_EARLY,    /* delay below the minimum (time sync failure) */
     OS_REJ_SEQ,      /* rolling sequence outside the window */
-    OS_REJ_RSVD,     /* reserved byte not 0 */
+    OS_REJ_CT_HI,    /* last payload byte is not the high byte of the CT */
     OS_REJ_TR,       /* TRes with an unknown or stale TR, ignored */
     OS_REJ_INTERNAL, /* node fault: table, two code paths, self-check */
     OS_REJ_COUNT

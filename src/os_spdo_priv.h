@@ -18,10 +18,10 @@
 #define OS_SPDO_ID_TRES 0x34u
 #define OS_SPDO_ID_VALID 0x01u
 
-/** Last two payload bytes are the sequence number and the reserved byte 0. */
+/** Last two payload bytes are the sequence number and ct_hi, the high byte of the frame CT. */
 #define OS_SPDO_TAIL_BYTES 2u
-/** Wire value of the reserved byte. */
-#define OS_SPDO_RSV_VALUE 0u
+/** Shift that gives the CT high byte. */
+#define OS_SPDO_CT_HI_SHIFT 8u
 /** Sequence number is one byte: window arithmetic is mod 256. */
 #define OS_SPDO_SEQ_MASK 0xFFu
 /** TR is 6 bit. */

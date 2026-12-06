@@ -102,7 +102,7 @@ static void g_tx_put(void *c, uint8_t i)
     glue_t *g = (glue_t *)c;
     uint8_t pl[OS_SPDO_PAYLOAD_STS];
 
-    /* Reason: os_spdo takes the app bytes only; the packed sequence and reserved bytes that
+    /* Reason: os_spdo takes the app bytes only; the packed sequence and ct_hi bytes that
      * follow them in the payload are written by os_spdo itself. */
     zero_bytes(pl, sizeof pl);
     (void)os_sod_pack(g->sod, i, 0u, pl);

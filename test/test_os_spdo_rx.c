@@ -3,7 +3,7 @@
  * Copyright (c) 2026 MW Autonomous Systems (MW-AS)
  *
  * test_os_spdo_rx.c: tests of the Rx consumer pipeline: address, length, type, CT order, delay
- * window, reserved byte, rolling sequence, confirm frames, peek, replay after a CT wrap, flood.
+ * window, ct_hi byte, rolling sequence, confirm frames, peek, replay after a CT wrap, flood.
  * Test ids: OST-SPDO-07 to 09, 11, 12, 17 to 20, 22 to 27, 39, 41.
  */
 #include "os_test.h"
@@ -248,11 +248,11 @@ OS_TEST(OST_SPDO_20)
 }
 
 /** Feed a frame with sequence number seq_last + d at an ideal delay. Returns: the result. */
-static os_rej_t feed_d(tbs_node_t *n, uint8_t d, uint16_t ct, uint8_t rsv)
+static os_rej_t feed_d(tbs_node_t *n, uint8_t d, uint16_t ct, uint8_t ct_hi_xor)
 {
     os_frame_t f;
     ref_to(n, ct, 20u);
-    tbs_pf(&f, n, 0x31u, ct, 0u, 0u, (uint8_t)(n->s.rx[0].seq_last + d), rsv, 0x40u);
+    tbs_pf(&f, n, 0x31u, ct, 0u, 0u, (uint8_t)(n->s.rx[0].seq_last + d), ct_hi_xor, 0x40u);
     return tbs_feed(n, &f);
 }
 
@@ -279,9 +279,13 @@ OS_TEST(OST_SPDO_23)
     tbs_node_t n;
     live_node(&n);
     n.s.rx[0].last_ct = 49u;
-    OS_CHECK_EQ_U32(feed_d(&n, 1u, 50u, 1u), OS_REJ_RSVD);
-    OS_CHECK_EQ_U32(os_stat_get(OS_REJ_RSVD), 1u);
+    OS_CHECK_EQ_U32(feed_d(&n, 1u, 50u, 1u), OS_REJ_CT_HI); /* CT below 256: hi must be 0 */
+    OS_CHECK_EQ_U32(os_stat_get(OS_REJ_CT_HI), 1u);
     OS_CHECK_EQ_U32(feed_d(&n, 1u, 51u, 0u), OS_REJ_NONE);
+    OS_CHECK_EQ_U32(feed_d(&n, 1u, 0x1234u, 0x10u), OS_REJ_CT_HI); /* CT above 256: wrong hi */
+    OS_CHECK_EQ_U32(os_stat_get(OS_REJ_CT_HI), 2u);
+    OS_CHECK_EQ_U32(feed_d(&n, 1u, 0x1234u, 0u), OS_REJ_NONE); /* the right hi */
+    OS_CHECK_EQ_U32(n.s.rx[0].last_ct, 0x1234u);
 }
 
 OS_TEST(OST_SPDO_24)

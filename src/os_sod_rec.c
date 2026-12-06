@@ -23,7 +23,7 @@
 #define CMD_FLAGS 2u
 #define CMD_INSTALL 3u
 #define CMD_SEQ 7u
-#define CMD_RSV 8u
+#define CMD_CT_HI 8u
 /* Payload byte positions of STS. */
 #define STS_DEVICE 0u
 #define STS_INSTALL 2u
@@ -31,11 +31,11 @@
 #define STS_FAULT 7u
 #define STS_ECHO 9u
 #define STS_SEQ 10u
-#define STS_RSV 11u
+#define STS_CT_HI 11u
 
 static const os_cmd_t cmd_default = {0u, CMD_FLAG_STOP, 0u, 0u, 0u};
 static const os_sts_t sts_default = {0u, 0u, STS_STATE_NONE, STS_FAULT_NONE, 0u, 0u, 0u};
-/* The same defaults as the app bytes os_spdo maps (payload less the seq and rsv bytes). */
+/* The same defaults as the app bytes os_spdo maps (payload less the seq and ct_hi bytes). */
 #if OS_SNMT_WITH_SCM
 static const uint8_t safe_sts[OS_SPDO_APP_STS] = {0u, 0u, 0u, 0u, 0u, 0u,
                                                 STS_STATE_NONE, 0xFFu, 0xFFu, 0u};
@@ -58,7 +58,7 @@ void os_sod_cmd_pack(const os_cmd_t *r, uint8_t *pl)
     pl[CMD_FLAGS] = r->flags;
     os_put_u32(&pl[CMD_INSTALL], r->install_code);
     pl[CMD_SEQ] = r->seq;
-    pl[CMD_RSV] = r->rsv;
+    pl[CMD_CT_HI] = r->ct_hi;
 }
 
 void os_sod_sts_pack(const os_sts_t *r, uint8_t *pl)
@@ -69,7 +69,7 @@ void os_sod_sts_pack(const os_sts_t *r, uint8_t *pl)
     os_put_u16(&pl[STS_FAULT], r->fault_code);
     pl[STS_ECHO] = r->echo_seq;
     pl[STS_SEQ] = r->seq;
-    pl[STS_RSV] = r->rsv;
+    pl[STS_CT_HI] = r->ct_hi;
 }
 
 #if !OS_SNMT_WITH_SCM
@@ -80,7 +80,7 @@ static void cmd_unpack(const uint8_t *pl, os_cmd_t *r)
     r->flags = pl[CMD_FLAGS];
     r->install_code = os_get_u32(&pl[CMD_INSTALL]);
     r->seq = pl[CMD_SEQ];
-    r->rsv = pl[CMD_RSV];
+    r->ct_hi = pl[CMD_CT_HI];
 }
 
 #else
@@ -93,7 +93,7 @@ static void sts_unpack(const uint8_t *pl, os_sts_t *r)
     r->fault_code = os_get_u16(&pl[STS_FAULT]);
     r->echo_seq = pl[STS_ECHO];
     r->seq = pl[STS_SEQ];
-    r->rsv = pl[STS_RSV];
+    r->ct_hi = pl[STS_CT_HI];
 }
 #endif
 

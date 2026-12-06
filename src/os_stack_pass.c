@@ -10,9 +10,12 @@
 #include "os_stack_priv.h"
 
 /*
- * The last two payload bytes of an SPDO are the rolling sequence and the reserved byte (os_spdo).
+ * The last two payload bytes of an SPDO are the rolling sequence and ct_hi, the high byte of the
+ * frame's CT (os_spdo).
  */
 #define SPDO_TAIL_BYTES 2u
+/* Shift that gives the CT high byte. */
+#define SPDO_CT_HI_SHIFT 8u
 
 void os_stack_i_send(uint8_t inst, os_frame_t *f, uint8_t urgent)
 {
@@ -51,9 +54,9 @@ static void map_rx(uint8_t i)
         pl[k] = app[k];
     }
     /* Reason: os_spdo keeps the app bytes only; the sequence byte of the frame it just mapped
-     * is its seq_last and the reserved byte is 0 (checked by os_spdo). */
+     * is its seq_last and ct_hi is the high byte of its CT, last_ct (checked by os_spdo). */
     pl[napp] = os_stack_i.spdo[i].rx[0].seq_last;
-    pl[napp + 1u] = 0u;
+    pl[napp + 1u] = (uint8_t)(os_stack_i.spdo[i].rx[0].last_ct >> SPDO_CT_HI_SHIFT);
     (void)os_sod_unpack(os_stack_i.sod, i, 0u, pl, c->payload_len);
 }
 

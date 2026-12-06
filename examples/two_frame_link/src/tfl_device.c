@@ -106,7 +106,7 @@ void tfl_sc_status(uint8_t state, uint16_t fault)
     f.device_id = tfl_i_device[0];
     f.install_code = tfl_i_install[0];
     f.seq = 0u; /* written by os_spdo */
-    f.rsv = 0u;
+    f.ct_hi = 0u; /* stamped by os_spdo */
     tfl_i_io.sts_set(tfl_i_io.ctx, 0u, &f);
     tfl_i_io.tx_put(tfl_i_io.ctx, 0u);
     l->sts_state = state;

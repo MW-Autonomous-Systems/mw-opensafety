@@ -3,12 +3,13 @@
  * Copyright (c) 2026 MW Autonomous Systems (MW-AS)
  *
  * test_os_err_seq.c: error classes "unintended repetition" and "incorrect sequence" of the
- * verification layer (OST-ERR-10 to 17). Same bench and pass criteria as test_os_err.c.
+ * verification layer (OST-ERR-10 to 17, 17B, 17C). Same bench and pass criteria as test_os_err.c.
  * The replay after a CT wrap is measured by OST-ERR-12.
  */
 #include <string.h>
 
 #include "errbench.h"
+#include "../src/os_spdo_priv.h" /* the Rx flag bits of the engine */
 #include "os_test.h"
 
 OS_SUITE(os_err_seq);
@@ -316,10 +317,10 @@ OS_TEST(OST_ERR_17)
 
 /*
  * The same splice with byte-equal payloads (no conforming sender makes two such frames, the
- * rolling sequence byte differs): measured, result for open point P3. At the low byte wrap the
- * frame is accepted with CT = lo(A) | hi(B), 256 ticks ahead of A, a CT no sender produced; it
- * stays inside the window and is one frame, never more (the next real frame is newer than it
- * only after it). Mid-range the splice is A itself. Here: it is accepted only at the wrap.
+ * rolling sequence byte differs): closed by ct_hi, the last payload byte, which is the high
+ * byte of the frame's own CT. At the low byte wrap the spliced CT is lo(A) | hi(B), 256 ticks
+ * ahead of A, and ct_hi (from A, CRC1) is not its high byte: rejected CT_HI. Mid-range the
+ * splice is A itself: accepted with A's CT, never a CT no sender produced.
  */
 OS_TEST(OST_ERR_17B)
 {
@@ -335,13 +336,106 @@ OS_TEST(OST_ERR_17B)
         eb_boot(0u);
         to_low(k == 0u ? LE_LOW_BYTE : 0x40u, &f);
         g = f;
-        g.ct = (uint16_t)(f.ct + 1u);
+        g.ct = (uint16_t)(f.ct + 1u); /* ct_hi stays A's: the payloads are byte-equal */
         eb_snap(&b);
         ev = eb_deliver(dg, splice(&f, &g, dg));
-        OS_CHECK(ev.rej == OS_REJ_NONE || k == 0u); /* mid-range: it is frame A: accepted */
-        if (ev.rej == OS_REJ_NONE && k == 0u) {
-            OS_CHECK_EQ_U32(eb.n.s.rx[0].last_ct, (uint16_t)(f.ct + 0x100u));
+        if (k == 0u) {
+            OS_CHECK_EQ_U32(ev.rej, OS_REJ_CT_HI);
+            eb_pc1(&b, ev);
+            eb_pc2(&b, EB_CAUSE(OS_REJ_CT_HI));
+            eb_pc3(&b);
+        } else {
+            OS_CHECK_EQ_U32(ev.rej, OS_REJ_NONE); /* mid-range: it is frame A */
+            OS_CHECK_EQ_U32(eb.n.s.rx[0].last_ct, f.ct);
         }
     }
 }
 
+/* Frames of the producer kept for OST-ERR-17C: a full CT wrap of pairs plus the seq period. */
+#define SEQ_PERIOD 256u
+#define SPLICE_FRAMES_MAX 400u
+#define SPLICE_ID_VALID 1u
+#define SPLICE_BUILD_PASSES 100000u
+
+static os_frame_t splice_f[SPLICE_FRAMES_MAX];
+
+/** A real CT of the producer? Args: ct, n frames made. Returns: 1 if ct is one of them. */
+static uint8_t is_real_ct(uint16_t ct, uint16_t n)
+{
+    uint16_t i;
+
+    for (i = 0u; i < n; i++) {
+        if (splice_f[i].ct == ct) {
+            return 1u;
+        }
+    }
+    return 0u;
+}
+
+/** Make n frames with the stack's own Tx (role 1 node, unchanged app data). Returns: n made. */
+static uint16_t make_frames(uint16_t n)
+{
+    tbs_node_t p;
+    uint16_t m = 0u;
+    uint32_t pass;
+
+    tbs_node(&p, 1u);
+    os_spdo_enter_op(&p.s, tbs_now);
+    for (pass = 0u; pass < SPLICE_BUILD_PASSES && m < n; pass++) {
+        if (tbs_build(&p, &splice_f[m]) != 0) {
+            splice_f[m].id6 |= SPLICE_ID_VALID;
+            splice_f[m].sdn = tb_ctx()->sdn_expect;
+            m++;
+        }
+        eb_adv(TBS_PASS_US);
+        os_spdo_tick(&p.s, tbs_now);
+    }
+    return m;
+}
+
+/*
+ * The sequence byte repeats every 256 frames: SF1 of frame k and SF2 of frame k + 256 of the
+ * stack's own Tx (same sequence byte, app data unchanged, so the payloads differ only in
+ * ct_hi). Over more than one full CT wrap of pairs each splice is rejected, or accepted with a
+ * CT that is a real CT of the producer. A first real frame is accepted: the bench is live.
+ */
+OS_TEST(OST_ERR_17C)
+{
+    uint8_t dg[TB_MAX];
+    uint16_t refresh;
+    uint16_t pairs;
+    uint16_t n;
+    uint16_t k;
+    uint16_t rejected = 0u;
+
+    eb_boot(0u);
+    refresh = (uint16_t)eb.n.cfg.tx[0].refresh_ct;
+    pairs = (uint16_t)(CT_WRAP / refresh + 2u);
+    OS_CHECK(pairs + SEQ_PERIOD <= SPLICE_FRAMES_MAX);
+    n = make_frames((uint16_t)(pairs + SEQ_PERIOD));
+    OS_CHECK_EQ_U32(n, pairs + SEQ_PERIOD);
+    for (k = 0u; k < pairs; k++) {
+        uint16_t len;
+        eb_ev_t ev;
+
+        OS_CHECK_EQ_U32(splice_f[k].db[splice_f[k].le - 2u],
+                        splice_f[k + SEQ_PERIOD].db[splice_f[k].le - 2u]);
+        eb.n.s.rx[0].flags &= (uint8_t)~OS_SPDO_RXF_BASE_OK; /* any CT may come next */
+        eb.n.s.rx[0].ref_p = splice_f[k].ct; /* the delay of frame k is ideal */
+        eb.n.s.rx[0].ref_c = (uint16_t)(os_spdo_ct() - BASE_DELAY_CT);
+        if (k == 0u) { /* control: the real frame is accepted */
+            ev = eb_deliver(dg, eb_bytes(&splice_f[k], dg));
+            OS_CHECK_EQ_U32(ev.rej, OS_REJ_NONE);
+            OS_CHECK_EQ_U32(eb.n.s.rx[0].last_ct, splice_f[k].ct);
+            eb.n.s.rx[0].flags &= (uint8_t)~OS_SPDO_RXF_BASE_OK;
+        }
+        len = splice(&splice_f[k], &splice_f[k + SEQ_PERIOD], dg);
+        ev = eb_deliver(dg, len);
+        if (ev.rej == OS_REJ_NONE) {
+            OS_CHECK(is_real_ct(eb.n.s.rx[0].last_ct, n));
+        } else {
+            rejected++;
+        }
+    }
+    OS_CHECK_EQ_U32(rejected, pairs); /* ct_hi differs between k and k + 256: the compare */
+}
