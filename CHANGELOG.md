@@ -3,7 +3,7 @@
 All notable changes are listed here. The format follows Keep a Changelog; versions follow
 Semantic Versioning.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-06
 
 ### Changed
 
@@ -12,6 +12,9 @@ Semantic Versioning.
   TRes); `os_spdo_rx` rejects a frame whose `ct_hi` is not `(uint8_t)(ct >> 8)`, in the shape
   check, before the CT order, the TRes sync and the delay checks. A frame that fails two checks
   now counts the earlier one. SOD indexes, sub-indexes and payload lengths are unchanged.
+  A 0.1.0 node and a 0.2.0 node reject each other's SPDOs whenever the CT high byte is not 0:
+  update every node of a network together. An application on the openSAFETY 1.4 stack must
+  write `ct_hi` itself, as the interop peer does.
 - Reject cause `OS_REJ_RSVD` is renamed `OS_REJ_CT_HI` (same enum position, same counter index).
   The record field `rsv` of `os_cmd_t` and `os_sts_t` is renamed `ct_hi`; `os_stack_pass` writes
   the received frame's `ct_hi` into the SOD record. `OS_SPDO_RSV_VALUE` is removed.
