@@ -33,7 +33,7 @@ spdo:
   m_treq: 2
   n_tres: 3
   td_ct: 0
-  ts_ct: 1000
+  ts_ct: 2100                 # CT: rule 7 minimum at these defaults 2,015, rounded up
   seq_window: 16
   confirm_frames: 2
   ct_age_max_ct: 16384

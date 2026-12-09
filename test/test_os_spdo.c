@@ -2,9 +2,9 @@
  * SPDX-License-Identifier: MIT
  * Copyright (c) 2026 MW Autonomous Systems (MW-AS)
  *
- * test_os_spdo.c: tests of the SPDO engine frame: CT clock, parameter snapshot check (rules of
- *), life cycle (enter and leave OP), seven independent instances.
- * Test ids: OST-SPDO-10, 33, 34, 35, 36, 37, 38 (plus init refusal and guards).
+ * test_os_spdo.c: tests of the SPDO engine frame: CT clock, parameter snapshot check (rules 1
+ * to 7), life cycle (enter and leave OP), seven independent instances.
+ * Test ids: OST-SPDO-10, 33, 34, 35, 36, 37, 38, 46 (plus init refusal and guards).
  */
 #include "os_test.h"
 #include "tb_frame.h"
@@ -276,4 +276,31 @@ OS_TEST(OST_SPDO_38)
     OS_CHECK_EQ_U32(os_spdo_cfg_check(&n.cfg), OS_SPDO_CFG_OK);
     n.cfg.rx[0].cycle_ct = 1000001u;
     OS_CHECK_EQ_U32(os_spdo_cfg_check(&n.cfg), OS_SPDO_CFG_RULE3);
+}
+
+/* Rule 7: ts covers the producer's answer, (n_tres - 1) x (P + slot) + slot. */
+OS_TEST(OST_SPDO_46)
+{
+    tbs_node_t n;
+    uint32_t p = OS_SPDO_REFRESH_MS * OS_CT_PER_MS;
+    uint32_t need = (OS_SPDO_N_TRES - 1u) * (p + OS_DERIVED_SLOT_CT) + OS_DERIVED_SLOT_CT;
+    tbs_boot();
+    OS_CHECK_EQ_U32(need, 2015u); /* the defaults: 2 x (1,000 + 5) + 5 */
+    OS_CHECK(OS_SPDO_TS_CT >= need);
+    tbs_defaults(&n, 0u);
+    n.cfg.rx[0].ts_ct = need; /* the minimum passes */
+    OS_CHECK_EQ_U32(os_spdo_cfg_check(&n.cfg), OS_SPDO_CFG_OK);
+    n.cfg.rx[0].ts_ct = need - 1u; /* one CT below is refused, and init keeps it out of OP */
+    bad(&n, OS_SPDO_CFG_RULE7);
+    tbs_defaults(&n, 0u); /* the peer values come from the bound Tx: n = 5 at P = 50 ms */
+    n.cfg.tx[0].refresh_ct = 500u;
+    n.cfg.tx[0].n_tres = 5u;
+    n.cfg.rx[0].ts_ct = 2025u; /* 4 x (500 + 5) + 5 */
+    OS_CHECK_EQ_U32(os_spdo_cfg_check(&n.cfg), OS_SPDO_CFG_OK);
+    n.cfg.rx[0].ts_ct = 2024u;
+    OS_CHECK_EQ_U32(os_spdo_cfg_check(&n.cfg), OS_SPDO_CFG_RULE7);
+    tbs_defaults(&n, 0u); /* n = 1: one copy, the wait needs one slot only */
+    n.cfg.tx[0].n_tres = 1u;
+    n.cfg.rx[0].ts_ct = OS_DERIVED_SLOT_CT;
+    OS_CHECK_EQ_U32(os_spdo_cfg_check(&n.cfg), OS_SPDO_CFG_OK);
 }

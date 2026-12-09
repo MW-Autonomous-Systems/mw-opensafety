@@ -6,7 +6,7 @@
  * the per-pass tick, the application side (tx_put, rx_get, rx_peek, rx_state) and the Rx data
  * state helpers. The Rx pipeline is in os_spdo_rx.c, the Tx build in os_spdo_tx.c and the
  * snapshot check in os_spdo_cfg.c.
- * Test ids: OST-SPDO-10, 17, 24, 30, 33-36.
+ * Test ids: OST-SPDO-10, 17, 24, 30, 33-36, 44.
  *
  * No heap, no libc, no recursion. The module never drops a relay: it turns Rx data to the safe
  * image and reports state; the application acts on it.
@@ -94,6 +94,9 @@ void os_spdo_i_rx_enter(os_spdo_rx_t *r, uint32_t now_us)
     r->flags = 0u;
     r->safe_cause = (uint8_t)SAFE_NONE;
     r->m_sent = 0u;
+    /* Reason: a new OP session never reuses the TRs of the previous one, so a late TRes of that
+     * session cannot match a request of the first set (OST-SPDO-44). */
+    r->tr_base = (uint8_t)((r->tr_base + r->cfg->m) & OS_SPDO_TR_MASK);
     r->confirm_n = 0u;
     r->sct_deadline_us = now_us + OS_SPDO_CT_TO_US(r->cfg->sct_ct);
     r->last_ok_us = now_us;

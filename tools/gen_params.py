@@ -148,6 +148,9 @@ def selftest() -> str:
     assert (d.max_delay_ct, d.sct_ct, d.cycle_ct, d.srt_ct) == (3225, 10000, 20000, 13225)
     bad({"link_down_s": 0.3, "spdo.refresh_ms": 50, "spdo.peak_latency_ms": 160}, "rule 1")
     bad({"spdo.ts_ct": 12000}, "rule 2")
+    # Reason (rule 7, OST-SPDO-46): its minimum 2 x (1000 + 5) + 5 = 2015 CT passes, 2014 fails.
+    Config.model_validate({**base, "spdo": {**base["spdo"], "ts_ct": 2015}})
+    bad({"spdo.ts_ct": 2014}, "rule 7")
     # Reason: rules 3 (Eq. 1) and 5 cannot fail inside the key ranges (ppm <= 500, peak <= 500
     # ms); they stay as guards if a range is widened, so they have no broken case here.
     bad({"spdo.slot_ms": 1.0}, "slot_ms")
@@ -158,7 +161,7 @@ def selftest() -> str:
     bad({"frame.payload_max_bytes": 11}, "payload_max_bytes")
     bad({"build.sn_instances": 8}, "sn_instances")
     bad({"nokey": 1}, "nokey")
-    return "schema self-check ok (defaults pass, 10 broken cases refused)"
+    return "schema self-check ok (defaults pass, rule 7 edge passes, 11 broken cases refused)"
 
 
 def main() -> int:

@@ -3,6 +3,34 @@
 All notable changes are listed here. The format follows Keep a Changelog; versions follow
 Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Behaviour change: a consumer now moves its TR base on by `m` (mod 64) when a request set fails
+  (cycle deadline or an EARLY TRes) and when it enters OP, as it already did on the other ways
+  into the request state. Before, the next set reused the TRs of the set that was left, so a
+  late TRes copy of that set could match a request of the new set and become a wrong time
+  reference (then later SPDOs could read as EARLY). Such a copy is now ignored for sync and
+  counted as a TR reject; its data are handled as before. The first TReq after `enter_op` now
+  carries TR `m` instead of 0. Tests: OST-SPDO-43, -44 (new), OST-SPDO-03, -05, -15 (changed).
+- New configuration rule 7, checked by the schema (`config/schema.py`, message "rule 7") and at
+  start-up by `os_spdo_cfg_check` (new result `OS_SPDO_CFG_RULE7`, appended, earlier codes keep
+  their values): `ts_ct >= (n_tres - 1) x (P + slot) + slot`, P the refresh period of the Tx the
+  Rx is bound to. A shorter wait after a good sync sends the next TReq while the producer still
+  repeats its answer; the producer ignores it and the whole set goes unanswered (at the old
+  default at least 30 % of the sets in OST-SPDO-45, none at the new one). Tests: OST-SPDO-45
+  (two nodes, 60 s), OST-SPDO-46 (rule edge).
+- Default `spdo.ts_ct` is 2,100 CT (was 1,000): the rule 7 minimum at the defaults is
+  2 x (1,000 + 5) + 5 = 2,015 CT, rounded up. A configuration or commissioned block with
+  `ts_ct` below its rule 7 minimum (for example the old default 1,000 at P = 100 ms and
+  `n_tres` 3) is now refused by the schema and by `os_spdo_cfg_check`, which keeps the node out
+  of OP: raise `ts_ct` or lower `n_tres`.
+- Interoperation (OST-IOP-51, still DIFF-SPEC, 25 PASS, 8 DIFF-SPEC, 0 FAIL): at the new
+  default the 1.4 SN starves its own TReq at P = 100 ms in roles A and B (8 state changes per
+  600 s each); the 50 ms cases are clean. With a 1.4 node keep `ts_ct` 5,000, clean in all four
+  cases (iop/README.md finding F).
+
 ## [0.2.0] - 2026-12-06
 
 ### Changed

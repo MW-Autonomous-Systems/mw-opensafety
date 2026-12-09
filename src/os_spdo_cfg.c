@@ -3,9 +3,9 @@
  * Copyright (c) 2026 MW Autonomous Systems (MW-AS)
  *
  * os_spdo_cfg.c: start-up check of the SPDO parameter snapshot (the run-time twin of the
- * pydantic rules of the tool). The SPDO timing rules 1, 2, 3, 5 and 6, the ranges of the
+ * pydantic rules of the tool). The SPDO timing rules 1, 2, 3, 5, 6 and 7, the ranges of the
  * objects 1400h, 1800h, 1C00h, C000h and the length rule of 2.11.
- * Test ids: OST-SPDO-37, 38.
+ * Test ids: OST-SPDO-37, 38, 46.
  *
  * Integer arithmetic only; Eq. 1 uses 64 bit products so no value of the checked range wraps.
  */
@@ -54,11 +54,13 @@ static uint8_t rule5_ok(const os_spdo_rx_cfg_t *r)
 }
 
 /**
- * Rules 1, 2 and 3 of os_spdo 2.9 for one Rx against the refresh period P of its Tx.
- * Args: r, p refresh period in CT. Returns: OS_SPDO_CFG_OK or the failing rule.
+ * Rules 1, 2, 3 and 7 of os_spdo 2.9 for one Rx against its Tx: the refresh period P and the
+ * TRes copies n stand for the peer's (one configuration builds every node of a link).
+ * Args: r, t the Tx the Rx is bound to. Returns: OS_SPDO_CFG_OK or the failing rule.
  */
-static os_spdo_cfg_res_t timing_rules(const os_spdo_rx_cfg_t *r, uint32_t p)
+static os_spdo_cfg_res_t timing_rules(const os_spdo_rx_cfg_t *r, const os_spdo_tx_cfg_t *t)
 {
+    uint64_t p = t->refresh_ct;
     uint64_t need;
     uint64_t slack;
     /* Rule 1: a late frame still leaves two refresh periods before SCT. */
@@ -76,6 +78,14 @@ static os_spdo_cfg_res_t timing_rules(const os_spdo_rx_cfg_t *r, uint32_t p)
     slack = (uint64_t)r->sct_ct - r->max_spdo; /* >= 2p by rule 1, never negative */
     if ((uint64_t)r->cycle_ct * OS_SPDO_XTAL_COUNT * OS_SPDO_XTAL_PPM > slack * OS_SPDO_PPM_DIV) {
         return OS_SPDO_CFG_RULE3;
+    }
+    /* Rule 7: the wait after a good sync covers the producer's answer. Its last TRes copy
+     * leaves at most (n - 1) x (P + slot) after the first; one more slot builds the next TReq.
+     * A shorter wait sends the TReq while the producer still answers and it is ignored, so the
+     * whole set goes unanswered. n >= 1 (tx_ok), no wrap. */
+    need = ((uint64_t)t->n_tres - 1u) * (p + OS_DERIVED_SLOT_CT) + OS_DERIVED_SLOT_CT;
+    if ((uint64_t)r->ts_ct < need) {
+        return OS_SPDO_CFG_RULE7;
     }
     return OS_SPDO_CFG_OK;
 }
@@ -109,7 +119,7 @@ static os_spdo_cfg_res_t rx_rules(const os_spdo_cfg_t *cfg, uint8_t i)
         (uint64_t)r->sct_ct + (uint64_t)OS_SNMT_GUARD_TIME_MS * OS_CT_PER_MS) {
         return OS_SPDO_CFG_RULE6;
     }
-    return timing_rules(r, t->refresh_ct);
+    return timing_rules(r, t);
 }
 
 os_spdo_cfg_res_t os_spdo_cfg_check(const os_spdo_cfg_t *cfg)

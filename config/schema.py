@@ -146,7 +146,10 @@ class Spdo(_Strict):
         0, "wait after a failed set, 1400h/4 (CT, int, 0..65535)", "block", 0, ge=0, le=65535
     )
     ts_ct: int = _f(
-        1000, "wait after a good sync, 1400h/5 (CT, int, 1..65535)", "block", 1000, ge=1, le=65535
+        2100,
+        "wait after a good sync, 1400h/5 (CT, int, 1..65535); rule 7 needs at least "
+        "(n_tres - 1) x (P + slot) + slot, 2,015 CT at the defaults, rounded up to 100 CT",
+        "block", 2100, ge=1, le=65535,
     )
     seq_window: int = _f(
         16, "accepted forward step of the rolling sequence byte W (count, int, 1..64)", "block",
@@ -333,7 +336,7 @@ class Config(_Strict):
 
     @model_validator(mode="after")
     def _rules(self) -> Config:
-        """Apply the cross-field rules; each message names its rule (SPDO rules 1 to 6)."""
+        """Apply the cross-field rules; each message names its rule (SPDO rules 1 to 7)."""
         d = self.derived
         s = self.spdo
         p_ct = s.refresh_ms * CT_PER_MS
@@ -355,6 +358,15 @@ class Config(_Strict):
             errs.append(f"rule 5: max delay {d.max_delay_ct} CT above {CT_SIGNED_MAX}")
         if d.sct_ct * 100 >= US_SIGNED_MAX:
             errs.append("rule 5: SCT in us must stay below 2^31")
+        # Reason (rule 7): the last TRes copy leaves at most (n - 1) x (P + slot) after the first
+        # and one more slot builds the next TReq; a shorter wait sends it while the producer
+        # still answers, which ignores it, and the whole set is lost.
+        need7 = (s.n_tres - 1) * (p_ct + d.slot_ct) + d.slot_ct
+        if s.ts_ct < need7:
+            errs.append(
+                f"rule 7: ts {s.ts_ct} CT < {need7} CT ((n_tres - 1) x (P + slot) + slot, "
+                "the producer's answer)"
+            )
         errs += self._snmt_port_rules(d)
         if errs:
             raise ValueError("; ".join(errs))

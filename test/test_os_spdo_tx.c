@@ -101,11 +101,11 @@ OS_TEST(OST_SPDO_03)
     to_req(&n);
     OS_CHECK(tbs_build_until(&n, &f, 0x32u, 10u) != 0);
     OS_CHECK_EQ_U32(f.tadr, TBS_SADR_B); /* producer SADR */
-    OS_CHECK_EQ_U32(f.tr, 0u);
+    OS_CHECK_EQ_U32(f.tr, OS_SPDO_M_TREQ); /* enter_op moved tr_base on by m */
     OS_CHECK_EQ_U32(n.s.rx[0].t0[0], f.ct);
     tbs_passes(&n, 1u);
     OS_CHECK(tbs_build_until(&n, &g, 0x32u, 10u) != 0);
-    OS_CHECK_EQ_U32(g.tr, 1u); /* m = 2: second TReq of the set */
+    OS_CHECK_EQ_U32(g.tr, OS_SPDO_M_TREQ + 1u); /* m = 2: second TReq of the set */
     OS_CHECK_EQ_U32(n.s.rx[0].t0[1], g.ct);
     OS_CHECK_EQ_U32(n.s.rx[0].ts_state, TS_WAIT_RES);
     OS_CHECK_EQ_U32(n.s.tx[0].treq_tadr, TBS_SADR_B);
@@ -150,7 +150,7 @@ OS_TEST(OST_SPDO_05)
     tbs_node_t n;
     os_frame_t f;
     os_frame_t q;
-    uint8_t want = 0u;
+    uint8_t want = 4u; /* enter_op moved tr_base on by m = 4 */
     uint32_t seen = 0u;
     uint32_t k;
     tbs_boot();
@@ -163,14 +163,14 @@ OS_TEST(OST_SPDO_05)
     (void)tbs_feed(&n, &q);
     for (k = 0u; k < 6000u && seen < 70u; k++) {
         if (tbs_build(&n, &f) != 0 && f.id6 == 0x32u) {
-            OS_CHECK_EQ_U32(f.tr, want); /* 0..63 then wraps to 0 (6 bit) */
+            OS_CHECK_EQ_U32(f.tr, want); /* 4..63 then wraps to 0 (6 bit) */
             want = (uint8_t)((want + 1u) & 0x3Fu);
             seen++;
         }
         tbs_passes(&n, 1u);
     }
     OS_CHECK_EQ_U32(seen, 70u);
-    OS_CHECK_EQ_U32(want, 6u); /* 70 mod 64 */
+    OS_CHECK_EQ_U32(want, 10u); /* (4 + 70) mod 64 */
 }
 
 OS_TEST(OST_SPDO_06)

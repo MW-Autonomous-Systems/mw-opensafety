@@ -75,7 +75,7 @@ void tb_inst_default(tb_inst_t *v, uint8_t k, uint8_t role)
     v->sct = 10000u;
     v->m = 2u;
     v->td = 0u;
-    v->ts = 1000u;
+    v->ts = 2100u; /* spdo.ts_ct default: rule 7 needs 2,015 */
     v->mints = 1u;
     v->maxts = 3225u;
     v->minsp = 1u;

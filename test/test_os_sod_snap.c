@@ -203,7 +203,7 @@ OS_TEST(OST_SOD_X1)
     OS_CHECK_EQ_U32(sp.rx[0].sadr, tb_v[0].rx_sadr);
     OS_CHECK_EQ_U32(sp.rx[0].sct_ct, 10000u);
     OS_CHECK_EQ_U32(sp.rx[0].td_ct, 0u);
-    OS_CHECK_EQ_U32(sp.rx[0].ts_ct, 1000u);
+    OS_CHECK_EQ_U32(sp.rx[0].ts_ct, 2100u);
     OS_CHECK_EQ_U32(sp.rx[0].cycle_ct, 20000u);
     OS_CHECK_EQ_U32(sp.rx[0].min_ts, 1u);
     OS_CHECK_EQ_U32(sp.rx[0].max_ts, 3225u);

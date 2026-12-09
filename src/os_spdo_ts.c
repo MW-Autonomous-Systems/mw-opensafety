@@ -5,7 +5,7 @@
  * os_spdo_ts.c: SPDO engine, time synchronisation consumer: the timers of the TS_* machine,
  * the failure path and the TRes handling for one Rx.
  *
- * Test ids: OST-SPDO-13 to 16, 20, 21, 35.
+ * Test ids: OST-SPDO-13 to 16, 20, 21, 35, 43.
  *
  * Deadlines are u32 microseconds (wrap safe, OS_TIME_REACHED), not CT, so they work past the
  * 16 bit CT range. Sync failure restarts at once.
@@ -18,6 +18,10 @@ void os_spdo_i_sync_fail(os_spdo_rx_t *r, uint32_t now_us)
     os_spdo_i_rx_safe(r, SAFE_SYNC_FAIL);
     r->cycle_deadline_us = now_us + OS_SPDO_CT_TO_US(r->cfg->cycle_ct);
     r->m_sent = 0u;
+    /* Reason: like every other way into REQ, the new set gets TRs of its own. A TRes copy of
+     * the abandoned set, sent before the producer saw the new TReq, then has a TR of no request
+     * of this set and can never become the time reference (OST-SPDO-43). */
+    r->tr_base = (uint8_t)((r->tr_base + r->cfg->m) & OS_SPDO_TR_MASK);
     r->ts_state = (uint8_t)TS_REQ;
 }
 

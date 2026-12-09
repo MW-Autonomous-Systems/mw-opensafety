@@ -17,9 +17,10 @@ rejects it as too early (SPDO delay below the minimum, error 0x2823), loses its 
 sets connection valid 0 for 1.2 s (README finding F). A real board has a 0.5 ms pass and a
 causal wire, so this was a harness artefact and not a jitter model.
 
-The four cases run twice: with the default wait after a good sync (`ts_ct` 1,000 = P) and with
-`ts_ct` 5,000. A fail at the default value with a clean run at 5,000 is DIFF-SPEC (README
-finding F: the 1.4 SN answers every TReq with a train of TRes and gives its own TReq no slot).
+The four cases run twice: with the default wait after a good sync (`ts_ct` 2,100, the rule 7
+minimum 2,015 rounded up) and with `ts_ct` 5,000. A fail at the default value with a clean run
+at 5,000 is DIFF-SPEC (README finding F: the 1.4 SN answers every TReq with a train of TRes and
+gives its own TReq no slot).
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ JITTER_TICKS = 20  # every datagram waits 0 to 2 ms (100 us ticks)
 SPIKE_PERMILLE = 20  # 2 % of the datagrams wait up to the peak instead
 SPIKE_TICKS = 1600  # 160 ms peak (delay window 3,225 ticks)
 PASSES_PER_S = 2000
-DESIGN_TS_CT = 1000  # spdo.ts_ct default, = P at 100 ms
+DESIGN_TS_CT = 2100  # spdo.ts_ct default (rule 7: >= 2,015 at P = 100 ms)
 INTEROP_TS_CT = 5000  # wait after a good sync that leaves the 1.4 SN room for its own TReq
 # Reason: the stack sends m = 2 TReq per round and answers each with n = 3 TRes, so a
 # round survives any single lost frame; the peer stand-ins of peer_params.c (1 and 1) do not, and

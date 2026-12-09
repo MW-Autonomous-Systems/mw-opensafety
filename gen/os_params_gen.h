@@ -11,8 +11,8 @@
 #define OS_PARAMS_GEN_H
 
 /* Hash of the validated configuration (SHA-256 of canonical JSON). */
-#define OS_PARAM_HASH_HEX "ca15e7ace06e789aad8d9d17b59606ce3c9a79625f0e24c112e5c4df00739f72"
-#define OS_PARAM_HASH_U32 0xca15e7acu
+#define OS_PARAM_HASH_HEX "88eb9eb3dcc0e1045f2bfd2d70c3c47c7bb145685e7fa923ef5e4bbbe3ad28ee"
+#define OS_PARAM_HASH_U32 0x88eb9eb3u
 
 /* build.sn_instances [build] */
 #ifndef OS_BUILD_SN_INSTANCES
@@ -61,7 +61,7 @@
 /* spdo.td_ct [block] */
 #define OS_SPDO_TD_CT 0u
 /* spdo.ts_ct [block] */
-#define OS_SPDO_TS_CT 1000u
+#define OS_SPDO_TS_CT 2100u
 /* spdo.seq_window [block] */
 #define OS_SPDO_SEQ_WINDOW 16u
 /* spdo.confirm_frames [block] */

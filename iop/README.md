@@ -179,7 +179,7 @@ Verdicts of the last run (25 PASS, 8 DIFF-SPEC, 0 FAIL):
 | 35 | A | 100Ch, 1200h sub 3 equal; 1C00h sub 2 and 1018h sub 8, 9 differ | DIFF-SPEC (rows 15, 9) |
 | 40 | A, C | not run as a test: this stack has a 16-bit CT and the 1.4 stack has no 40-bit CT or Init CT (both ignore assign_Init_CT) | DIFF-SPEC (row 8) |
 | 50 | B | chain for 1 SN (795 ms) and 7 SN (545 ms) to OPERATIONAL with the minimal SCM; a restarted 1.4 SN is re-guarded (1.95 s) | PASS |
-| 51 | A, B, C | 10 minutes at 100 ms and 50 ms, 1 % loss, 0 to 2 ms jitter and 2 % spikes to 160 ms, each case at the default `ts_ct` 1,000 and at 5,000: no state change, no unexpected reject | DIFF-SPEC (row 16, finding F): all four cases clean at 5,000; at 1,000 role A at 50 ms loses its link twice |
+| 51 | A, B, C | 10 minutes at 100 ms and 50 ms, 1 % loss, 0 to 2 ms jitter and 2 % spikes to 160 ms, each case at the default `ts_ct` 2,100 and at 5,000: no state change, no unexpected reject | DIFF-SPEC (row 16, finding F): all four cases clean at 5,000; at 2,100 roles A and B at 100 ms lose their link 4 times each per 600 s, the 50 ms cases are clean; at the former default 1,000 role A at 50 ms lost its link twice |
 | 52 | A | the OST-ERR set against the 1.4 receiver: every single flip and 600 seeded double and triple flips rejected, resend and swap ignored, drops tolerated, silence times out, other SADR, SDN and UDID rejected, ADR 1 to 1023 accepts only SADR 2, delay sweep (OST-ERR-30) | PASS |
 | 53 | A, B | a frame coded with another SCM UDID is answered by neither stack; role A with a 1.4 SCM of another UDID never reaches OPERATIONAL | PASS |
 
@@ -217,20 +217,22 @@ Findings and observations (not rows of the table above):
      lost frame (1 % loss) then left the 1.4 SN without sync for its 1.2 s recovery, longer than
      our 1 s link-down time (1 to 2 flaps per 600 s in role B). Row 51 now sets the default values
      m = 2 and n = 3 (`consec_treq`, `num_tres`).
-  4. *1.4 TReq starvation, role A at 50 ms (DIFF-SPEC, row 16).* With the default `ts_ct` 1,000 our
-     consumer asks for a time sync every 100 to 150 ms, and the 1.4 SN answers each TReq with a
-     train of 3 TRes at its refresh period (150 ms at 50 ms). The 1.4 builds the TRes before its
-     own TReq and sends one frame per call (`SPDOmain.c:295-312`), so its own TReq finds no slot:
-     the longest gap between two TReq of the 1.4 SN was 9 s (it should be about 1.2 s). A 1.4
-     reference older than 6.5 s wraps the 16 bit CT difference, `ProcessData` reads it as a
-     too-short delay (`SPDOrxConsSm.c:429-445`, `w_deltaTProd > w_deltaTCons`) and the SN sets
-     connection valid 0 until its next sync (0.6 to 5.3 s); our link is down while it does (rule:
-     frames with valid 0 are not mapped, link-down 1 s). Role A at 100 ms and role B stay up at
-     1,000. With `ts_ct` 5,000 (YAML `safety.spdo.ts_ct`, allowed up to 11,540 by rule 2) all four
-     cases are clean and the gap is 1.2 to 1.4 s. The value is a configuration decision of the project
-     (1,000 = P); a 1.4 partner at P = 50 ms wants more than n x P between
-     our time requests.
-  Result: 4 cases x 600 s with no state change at `ts_ct` 5,000 and 3 of 4 at 1,000. One frame in
+  4. *1.4 TReq starvation (DIFF-SPEC, row 16).* The 1.4 SN answers each TReq with a train of
+     3 TRes at its refresh period, builds the TRes before its own TReq and sends one frame per
+     call (`SPDOmain.c:295-312`), so its own TReq finds a slot only when our requests come more
+     than n x P apart (150 ms at 50 ms, 300 ms at 100 ms). A 1.4 reference older than 6.5 s wraps
+     the 16 bit CT difference, `ProcessData` reads it as a too-short delay
+     (`SPDOrxConsSm.c:429-445`, `w_deltaTProd > w_deltaTCons`) and the SN sets connection valid
+     0 until its next sync; our link is down while it does (frames with valid 0 are not mapped,
+     link-down 1 s). At the default `ts_ct` 2,100 (the rule 7 minimum 2,015 rounded up) our
+     consumer asks about every 300 ms, so the 1.4 SN starves at P = 100 ms in both roles (8
+     state changes per 600 s) and the 50 ms cases are clean; at the former default 1,000 our
+     requests often fell inside the 1.4 train and were ignored, which left it room at 100 ms but
+     not at 50 ms (the longest gap between two 1.4 TReq was 9 s). With `ts_ct` 5,000 (YAML
+     `spdo.ts_ct`, allowed by rule 2) all four cases are clean and the gap is 1.2 to 1.4 s. The
+     value is a configuration decision of the project: the default between nodes of this stack,
+     5,000 with a 1.4 node.
+  Result: 4 cases x 600 s with no state change at `ts_ct` 5,000 and 2 of 4 at 2,100. One frame in
   600 s can be LATE in role B (the reference comes from a later TRes copy, which reads k x P too
   long, against 2 x 160 ms of jitter and a 322.5 ms window); one frame is rejected, the link stays.
 - **G. 1.4 SN and the SCM UDID.** The 1.4 SN adopts the UDID of assign_UDID_SCM (row 13), so a 1.4

@@ -182,10 +182,11 @@ typedef enum {
     OS_SPDO_CFG_RULE1,  /* SCT below max delay + 2 refresh periods */
     OS_SPDO_CFG_RULE2,  /* time request cycle too short for two request sets */
     OS_SPDO_CFG_RULE3,  /* Eq. 1: the quartz drift over one cycle uses the whole slack */
-    OS_SPDO_CFG_RULE6   /* SN lifetime below SCT + GuardTime (os_snmt 2.8) */
+    OS_SPDO_CFG_RULE6,  /* SN lifetime below SCT + GuardTime (os_snmt 2.8) */
+    OS_SPDO_CFG_RULE7   /* ts below the producer's answer: (n_tres - 1) x (P + slot) + slot */
 } os_spdo_cfg_res_t;
 /**
- * Check a snapshot against the rules 1, 2, 3, 5 and 6 of os_spdo 2.9 and the ranges of the
+ * Check a snapshot against the rules 1, 2, 3, 5, 6 and 7 of os_spdo 2.9 and the ranges of the
  * objects. Run at start-up over the commissioned block (the pydantic schema runs the same
  * rules in the tool). os_spdo_init runs it; a failing snapshot keeps the instance out of OP.
  * Args: cfg snapshot. Returns: OS_SPDO_CFG_OK or the first failing rule.
