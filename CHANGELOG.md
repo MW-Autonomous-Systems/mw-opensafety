@@ -3,7 +3,11 @@
 All notable changes are listed here. The format follows Keep a Changelog; versions follow
 Semantic Versioning.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-11
+
+No wire change: 0.2.0 and 0.3.0 nodes work together on one network. A configuration
+with `ts_ct` below its rule 7 minimum is now refused: raise `ts_ct` (or lower `n_tres`)
+before updating a node.
 
 ### Changed
 
